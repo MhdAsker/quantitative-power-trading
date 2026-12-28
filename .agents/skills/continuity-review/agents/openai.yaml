@@ -1,0 +1,4 @@
+interface:
+  display_name: "Continuity Review"
+  short_description: "Check pedagogy, notation, and continuity"
+  default_prompt: "Use $continuity-review to check the authorized section against the book."

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "colors": {
+    "electricity_demand": "#193A5A",
+    "wind_generation": "#137A76",
+    "solar_generation": "#A86408",
+    "conventional_generation": "#626C76",
+    "observed_price": "#27303A",
+    "forecast_price": "#245D99",
+    "forecast_interval": "#245D99",
+    "battery_charge": "#137A76",
+    "battery_discharge": "#A44C19",
+    "battery_state_of_charge": "#193A5A",
+    "industrial_baseline": "#626C76",
+    "industrial_optimized": "#137A76",
+    "constraint": "#933D48",
+    "perfect_foresight_benchmark": "#5D4778"
+  },
+  "cues": {
+    "observed_price": "solid, circle marker",
+    "forecast_price": "dashed, square marker",
+    "forecast_interval": "alpha 0.18 with labelled bounds",
+    "battery_charge": "stripes with charge label",
+    "battery_discharge": "crosshatch with discharge label",
+    "industrial_baseline": "dotted, square marker",
+    "industrial_optimized": "solid, circle marker",
+    "constraint": "dotted with limit label",
+    "perfect_foresight_benchmark": "dash-dot with benchmark label"
+  }
+}

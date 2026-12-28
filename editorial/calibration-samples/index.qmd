@@ -1,0 +1,5 @@
+# Calibration scope {.unnumbered}
+
+These four samples test the textbook's prose, mathematical exposition, example design, code listings, and publication layout. They use illustrative inputs and sit outside the curriculum.
+
+The editorial team uses this build to check citations, numbered references, figures, tables, and rendered code in HTML and PDF.

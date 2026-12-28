@@ -1,0 +1,80 @@
+---
+title: "Delivery profiles and flexibility"
+lesson-id: P01.C01.L04
+chapter-id: P01.C01
+lesson-anchor: sec-p01-c01-l04
+data-basis: illustrative
+jupyter: python3
+---
+
+## Delivery profiles and flexibility {#sec-p01-c01-l04}
+
+An industrial site expects to withdraw 4 MWh from the grid over the next hour. In one proposed schedule its quarter-hour mean demand alternates between 2 and 6 MW. In another it holds at 4 MW on the same measurement basis. If the connection can support a quarter-hour mean of up to 5 MW, the hourly energy total alone cannot tell the operator which schedule can be used. The order and magnitude of the transfers matter, just as their timing mattered in the balance comparison in @sec-p01-c01-l03.
+
+The two illustrative schedules let us check separately how much energy the site needs and when it needs it. We will compare their total MWh and peak MW, trace how an explicit timing change moves energy between intervals, and test that change against the operating conditions of one hypothetical process.
+
+### Average power on a delivery interval
+
+A **delivery interval** is the window to which a delivery quantity refers. Give each interval a start that belongs to it and an end that belongs to the next interval. For example, the quarter-hour that starts at 08:00 ends just before 08:15. The next interval includes the 08:15 boundary. This convention assigns adjacent records without an overlap. A **delivery profile** lists the quantities in time order at a declared point. Following the boundary convention in @sec-p01-c01-l02, compare both profiles at one declared site connection.
+
+Use the demand-positive convention at this connection. Let $D_t^{\mathrm{ind}}$ be the site's mean withdrawal in MW in interval $t$, and let $\Delta t_t$ be the interval's elapsed duration in hours. Each quantity is assumed to represent the specified interval mean. A plant log could record instantaneous measurements and a reporting service could provide energy for a period. Check that the input and time basis match before applying the calculation. For example, the SMARD generation and consumption plots described by Bundesnetzagentur use energy in MWh for each quarter-hour. Dividing by 0.25 h converts a value on that basis into its corresponding mean MW [@bnetza_smard_energy_power, “The difference between megawatt hours and megawatts”].
+
+Multiply each interval mean by its duration as in @sec-p01-c01-l01. Add the resulting energy amounts over the full horizon to obtain $E_{\mathrm{hour}}$, the total withdrawal in MWh in this one-hour illustration.
+
+$$
+E_{\mathrm{hour}}=\sum_{t=1}^{4}D_t^{\mathrm{ind}}\Delta t_t .
+$$ {#eq-p01-c01-l04-energy}
+
+The **peak load** in this comparison is the largest of the four quarter-hour means. Write it as $D_{\mathrm{peak}}=\max_{t}D_t^{\mathrm{ind}}$, in MW. The sum in @eq-p01-c01-l04-energy weights each interval by its duration. The maximum uses the largest rate on the common measurement basis. The quarter-hour peak can be a sound statistic for a quarter-hour limit. Checking a limit on instantaneous power would require finer observations or a justified bound inside each quarter.
+
+### Equal energy, different peaks
+
+The four quarter-hours each last 0.25 h. At 2 MW the site withdraws 0.50 MWh in one quarter. At 6 MW it withdraws 1.50 MWh. The two successive pairs in Profile A therefore contribute 2 MWh each. In Profile B each quarter contributes $4\times0.25=1$ MWh, so Profile B also uses 4 MWh over the hour. Profile A's peak is 6 MW and Profile B's is 4 MW. The common whole-hour mean is 4 MW.
+
+| Quarter | Profile A (MW) | Profile B (MW) |
+|---|---:|---:|
+| 1 | 2 | 4 |
+| 2 | 6 | 4 |
+| 3 | 2 | 4 |
+| 4 | 6 | 4 |
+
+![Illustrative delivery profiles at one connection. Both total 4 MWh, and the maximum quarter-hour means are 6 and 4 MW.](../figures/p01-c01-l04-delivery-profiles.svg){#fig-p01-c01-l04-delivery-profiles fig-alt="Two four-quarter profiles on one MW scale. Profile A steps through 2, 6, 2 and 6 MW. Profile B is 4 MW throughout. Both have a total area of 4 MWh."}
+
+The widths in @fig-p01-c01-l04-delivery-profiles encode the intervals over which the rates apply. Profile A concentrates more energy in quarters two and four. At the stated 5 MW limit it exceeds capacity by 1 MW in each of those two quarters, and Profile B stays 1 MW below the limit throughout. The result uses one fixed boundary and a limit on quarter-hour means. A network planner needs the applicable equipment ratings and the times at which demands coincide. National Grid Electricity Distribution's methodology illustrates this use of time-varying demand assumptions and peak-loading assessments at the distribution-network scale [@nged_ndp_methodology_2026, pp. 16–17].
+
+The market term **baseload** refers to a flat delivery shape over the relevant contract period. The European Energy Exchange glossary describes constant delivery throughout that period [@eex_glossary, “Base load”]. Profile B illustrates flat geometry over just one hour. A procurement schedule fixed at 4 MW in each illustrative quarter would match Profile B throughout. Against Profile A it would exceed the site's demand by 2 MW in quarters one and three and fall short by 2 MW in quarters two and four. A buyer checking the match needs the profile of the site's requirement and the profile identified by the contract, even when the totals agree.
+
+### Flexibility requires a feasible change
+
+Suppose the site has a fixed demand of 2 MW during all four quarters and a divisible process that initially runs at 4 MW in quarters two and four only. The process needs 1 MWh in each adjacent pair to complete the same work. Assume its permitted window covers both quarters in each pair and its mean power can take any value between 0 and 4 MW in each eligible quarter. Moving 0.50 MWh of process use from quarter two into quarter one raises the first mean by 2 MW and reduces the second by 2 MW. The process now runs at 2 MW in both quarters and still uses 1 MWh across the pair. Repeat the change for quarters three and four to obtain Profile B. The energy-to-output relationship and scheduling freedom are assumptions of this illustrative site.
+
+If work could begin only in quarters two and four, the receiving windows would be unavailable. A lower power cap in a receiving interval would also limit the energy that could be moved into it. A feasible shift therefore requires an amount, time and place where the change can occur, as well as a service the process can still deliver. Bundesnetzagentur's description of system flexibility identifies power change, duration, rate of change, response time and location as characteristics of an injection or withdrawal change [@bnetza_flexibility_2026, “Begriffsdefinition”].
+
+A battery offers another way to change the exchange at a connection while the process schedule stays fixed. The recurring reference battery has a 1 MW grid-facing power limit. Over a quarter-hour it could supply at most 0.25 MWh at that limit, provided it has enough usable stored energy. The full move from 6 to 4 MW would require 2 MW for the quarter, equivalent to 0.50 MWh at that meter. The power requirement alone exceeds the reference limit. A complete storage calculation also needs the times at which charging is possible and the energy actually available for discharge.
+
+### Check the energy and peak in Python
+
+In @lst-p01-c01-l04-profiles, each row is one site profile and each column is a quarter-hour. Multiplication forms one energy amount for each power–duration pair. Summing across each row gives the energies, and taking the maximum across the original power rows gives the peaks. The [companion quantity functions](../../companion/src/qpt_lab/quantities.py) apply unit and duration checks when aggregating other interval records.
+
+```{python}
+#| label: lst-p01-c01-l04-profiles
+#| lst-cap: Compare energy and peak load at one illustrative site connection.
+import numpy as np
+
+industrial_demand_mw = np.array([[2, 6, 2, 6], [4, 4, 4, 4]], dtype=float)
+duration_hours = np.full(4, 0.25)
+energy_mwh = (industrial_demand_mw * duration_hours).sum(axis=1)
+peak_mw = industrial_demand_mw.max(axis=1)
+print(f"Energy (MWh): {energy_mwh.tolist()}")
+print(f"Peak (MW): {peak_mw.tolist()}")
+```
+
+Both energy values returned are 4.0 MWh. The peaks are 6.0 and 4.0 MW. The maximum identifies the size of the peak. The original profile identifies the quarters in which a constrained asset or process would have to act.
+
+### Exercises
+
+1. Replace the first profile by 4, 4, 3 and 5 MW over the same quarter-hours. Find the four energy amounts, total MWh and peak MW. Decide whether this profile fits the 5 MW quarter-hour limit.
+2. Explain why equal total MWh does not imply equal power capacity needs. State the averaging duration and the distinction between the two profiles in the worked example.
+3. Give the first quarter of Profile A a 3 MW site limit. Calculate how much of the proposed 0.50 MWh shift from the second quarter can move into the first, and explain what the rest of the schedule must account for.
+
+Profiles make the timing and size of demand explicit. The next chapter asks which generation technologies can supply such requirements under their own operating constraints.

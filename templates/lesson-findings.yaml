@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "lesson_id": null,
+  "findings": [
+    {
+      "id": "REV-001",
+      "role": null,
+      "reviewer_id": null,
+      "location": null,
+      "description": null,
+      "evidence": null,
+      "severity": null,
+      "correction": null,
+      "status": "open",
+      "rechecked_by": null,
+      "recheck_evidence": null
+    }
+  ]
+}

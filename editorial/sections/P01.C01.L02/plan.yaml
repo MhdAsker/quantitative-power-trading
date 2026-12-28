@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "lesson_id": "P01.C01.L02",
+  "curriculum_version": "1.0.0-rc.1",
+  "curriculum_edition": "phase-03-candidate",
+  "curriculum_sha256": "99060625be6f551cb8d7f4c859cb67294e1c0c2bd5ad605fb40dd6bcc6010061",
+  "planner_id": "codex-editor",
+  "research_scope": {
+    "status": "authorized",
+    "authorized_by": "codex-editor",
+    "authorized_on": "2026-12-11"
+  },
+  "approval": {
+    "status": "approved",
+    "approved_by": "codex-editor",
+    "approved_on": "2026-12-11",
+    "research_packet_sha256": "a6723bf1029ac23d32c3e362f6337a2cb50604f987bc336482595aebf17f5cf5"
+  },
+  "scope": {
+    "motivating_problem": "Explain how 103 MWh injection and 100 MWh demand can both be correct.",
+    "objectives_and_exit_checks": [
+      "Reconcile supply, consumption and losses across a stated boundary",
+      "Diagnose the misconception “meter readings are identical at all boundaries” in the worked example."
+    ],
+    "prerequisites_to_refresh": [],
+    "approved_prerequisite_handoffs": [
+      "editorial/sections/P01.C01.L01/handoff.md"
+    ],
+    "concepts_to_introduce": [
+      "electrical generation",
+      "electricity consumption",
+      "gross and net meter quantities"
+    ],
+    "concepts_to_defer": [],
+    "subsection_sequence": [
+      "Align meters",
+      "Distinguish station gross from grid injection",
+      "Derive a closed energy account",
+      "Reconcile and diagnose residuals",
+      "Exercises"
+    ],
+    "intuition_and_theory": [],
+    "assumptions_and_limits": [
+      "One common hour, one branch, zero change in stored energy, omitted parallel flows are zero, illustrative loss over the interval.",
+      "Industrial and battery examples only as distinct meter points; defer operating constraints."
+    ],
+    "decision_and_applications": [],
+    "transition_to_subsequent_lesson": "A reconciled interval total gives no evidence that injection and withdrawal matched moment by moment."
+  },
+  "worked_example": {
+    "input_values_units_and_time_basis": [
+      "103 MWh sent, 100 MWh received in a common one-hour window",
+      "Optional gross station output 105 MWh, auxiliary draw 2 MWh."
+    ],
+    "expected_intermediate_checks": [
+      "105 - 2 = 103; 103 - 100 = 3; 105 = 2 + 3 + 100 MWh"
+    ],
+    "interpretation_and_limitation": "Accounting defines the residual; it identifies physical loss only under the closed-boundary assumptions."
+  },
+  "mathematics": {
+    "symbols_and_units": [],
+    "definitions_equations_and_derivations": [
+      "delivered energy = injected energy − losses"
+    ],
+    "derivation_depth_and_reason": "Conservation over a stated boundary.",
+    "boundary_case": "With zero loss and no other exchanges, same-window quantities agree."
+  },
+  "code": {
+    "mode": "omit",
+    "snippet_task_or_omission_reason": "Hand calculation or a diagram carries the reasoning in this lesson.",
+    "companion_path": null,
+    "test_and_fixture": null
+  },
+  "figures": [
+    {
+      "intent": "Label station gross, auxiliaries, grid injection, loss and customer withdrawal",
+      "basis": "Synthetic"
+    }
+  ],
+  "evidence": {
+    "research_questions": [
+      "Which conditions make this comparison meaningful? Reconcile 103 MWh injection with 100 MWh demand.",
+      "Identify findings, governing clauses or data definitions for electrical generation, electricity consumption, gross and net meter quantities. Verify this boundary: losses are simplified."
+    ],
+    "required_source_categories": [
+      "operator engineering documentation or established power-systems textbook"
+    ],
+    "market_rule_ids_and_effective_dates": [],
+    "dataset_licence_and_vintage": null,
+    "unresolved_gaps": []
+  },
+  "routing_tags": [
+    "external_claims",
+    "mathematics"
+  ],
+  "assessment": {
+    "exercises_and_expected_competencies": [
+      {
+        "type": "mathematical",
+        "task": "Repeat the worked case after changing one input or assumption. Explain whether this interpretation still holds. losses are simplified."
+      },
+      {
+        "type": "conceptual",
+        "task": "Correct the statement “meter readings are identical at all boundaries” using the lesson's evidence or calculation."
+      }
+    ],
+    "applicable_review_roles": [
+      "citation_evidence",
+      "domain",
+      "editorial",
+      "mathematics_statistics",
+      "pedagogy_continuity",
+      "publication"
+    ],
+    "estimated_words": [
+      1300,
+      2200
+    ]
+  }
+}

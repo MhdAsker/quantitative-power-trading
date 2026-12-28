@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "lesson_id": "P01.C01.L03",
+  "curriculum_version": "1.0.0-rc.1",
+  "curriculum_edition": "phase-03-candidate",
+  "curriculum_sha256": "99060625be6f551cb8d7f4c859cb67294e1c0c2bd5ad605fb40dd6bcc6010061",
+  "planner_id": "codex-editor",
+  "research_scope": {
+    "status": "authorized",
+    "authorized_by": "codex-editor",
+    "authorized_on": "2026-12-18"
+  },
+  "approval": {
+    "status": "approved",
+    "approved_by": "codex-editor",
+    "approved_on": "2026-12-18",
+    "research_packet_sha256": "4fd96a539e960075f0e157120d92e968de42f0e3fc13e830ee5d7ff38d6eb507"
+  },
+  "scope": {
+    "motivating_problem": "Explain why an interval energy total of zero can hide a positive and later negative power mismatch.",
+    "objectives_and_exit_checks": [
+      "Explain the direction of a frequency excursion and distinguish it from interval settlement",
+      "Diagnose the misconception “scheduled energy balance guarantees instantaneous balance” in the worked example."
+    ],
+    "prerequisites_to_refresh": [
+      "P01.C01.L02 is a reviewed antecedent available only within the authorized batch."
+    ],
+    "approved_prerequisite_handoffs": [
+      "editorial/sections/P01.C01.L01/handoff.md"
+    ],
+    "concepts_to_introduce": [
+      "grid frequency",
+      "continuous system balancing",
+      "synchronous area"
+    ],
+    "concepts_to_defer": [],
+    "subsection_sequence": [
+      "Identify the imbalance",
+      "Frequency and synchronism",
+      "Derive the signed mismatch",
+      "Work the +8 and -12 MW cases",
+      "Distinguish physical response and interval accounting",
+      "Exercises"
+    ],
+    "intuition_and_theory": [],
+    "assumptions_and_limits": [
+      "Same effective load boundary; losses folded into demand; fixed net exchange.",
+      "Initial direction with coherent response; no time-path or frequency magnitude derived."
+    ],
+    "decision_and_applications": [],
+    "transition_to_subsequent_lesson": "Equal energy allows different time profiles and peak power requirements."
+  },
+  "worked_example": {
+    "input_values_units_and_time_basis": [
+      "Balanced 100 MW injection against 100 MW effective requirement",
+      "Separate +8 and -12 MW events; a stylized 3 min/2 min signed residual example."
+    ],
+    "expected_intermediate_checks": [
+      "+8 MW initial upward tendency, -12 MW initial downward tendency at comparable initial states.",
+      "+0.4 MWh and -0.4 MWh offset in the illustrative account."
+    ],
+    "interpretation_and_limitation": "No inference of nadir, trajectory or imbalance settlement charge."
+  },
+  "mathematics": {
+    "symbols_and_units": [],
+    "definitions_equations_and_derivations": [
+      "net power mismatch in MW"
+    ],
+    "derivation_depth_and_reason": "net power mismatch in MW; no dynamic frequency law yet",
+    "boundary_case": null
+  },
+  "code": {
+    "mode": "omit",
+    "snippet_task_or_omission_reason": "Hand calculation or a diagram carries the reasoning in this lesson.",
+    "companion_path": null,
+    "test_and_fixture": null
+  },
+  "figures": [
+    {
+      "subject": "Frequency and instantaneous balancing",
+      "design": "Use a compact comparison or labelled timeline for this case. Compare changes of +8 and −12 MW in a small area."
+    }
+  ],
+  "evidence": {
+    "research_questions": [
+      "Which conditions make this comparison meaningful? Compare changes of +8 and −12 MW in a small area.",
+      "Identify findings, governing clauses or data definitions for grid frequency, continuous system balancing, synchronous area. Verify this boundary: no dynamic simulation."
+    ],
+    "required_source_categories": [
+      "operator engineering documentation or established power-systems textbook"
+    ],
+    "market_rule_ids_and_effective_dates": [],
+    "dataset_licence_and_vintage": null,
+    "unresolved_gaps": []
+  },
+  "routing_tags": [
+    "external_claims",
+    "mathematics"
+  ],
+  "assessment": {
+    "exercises_and_expected_competencies": [
+      {
+        "type": "mathematical",
+        "task": "Repeat the worked case after changing one input or assumption. Explain whether this interpretation still holds. no dynamic simulation."
+      },
+      {
+        "type": "conceptual",
+        "task": "Correct the statement “scheduled energy balance guarantees instantaneous balance” using the lesson's evidence or calculation."
+      }
+    ],
+    "applicable_review_roles": [
+      "citation_evidence",
+      "domain",
+      "editorial",
+      "mathematics_statistics",
+      "pedagogy_continuity",
+      "publication"
+    ],
+    "estimated_words": [
+      1300,
+      2200
+    ]
+  }
+}

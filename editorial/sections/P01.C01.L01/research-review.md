@@ -1,0 +1,14 @@
+# Independent evidence review · P01.C01.L01
+
+Reviewer `p08_evidence` · 2026-12-11 · Evidence and citation identity
+
+**Decision: pass.** The reviewed `research-packet.md` has normalized UTF-8 SHA-256 `949e4b4c4c51180b10aaff8e5cffa50c3a73acefcceae1a9515ab86d213bc6a2`. I checked the separate source notes and the three corresponding BibTeX identities against the original passages.
+
+| Claim | Verification | Scope condition |
+|---|---|---|
+| PE-01 | The English BIPM ninth edition v4.01 cover states June 2026 and DOI `10.59161/AUEZ1291`. Table 4 (printed p. 133) gives J/s for watts. Table 7 (p. 138) gives kilo as 10³ and mega as 10⁶. Table 8 (p. 140) equates one hour with 60 minutes and 3,600 seconds. The edition page recommends the 2026 citation date. | The kWh/MWh ratio follows with a common time unit. [BIPM edition and English text](https://www.bipm.org/en/publications/si-brochure/) |
+| PE-02 | The undated SMARD article's paragraphs on Germany's generation and consumption chart say that each fifteen-minute plotted value is energy in MWh. The BibTeX entry preserves the corporate author and retrieval date. | Prefer “energy in MWh for each quarter-hour” so the reader does not interpret the axis as MWh divided by fifteen minutes. Limit the claim to the plots explained. [SMARD Energy and power](https://www.smard.de/page/en/wiki-article/6080/203918/energy-and-power) |
+| PE-03 | The May 2026 NGED report cover identifies Primary System Planning. Its revision table marks final publication on 1 May 2026. Its glossary at printed p. 48 (PDF page 49) identifies MWh as an electrical energy unit equivalent to one million watt-hours. The BibTeX corporate author, year, title and PDF match the report. | This is European operator engineering terminology. No inference about German procedures follows from it. [NGED methodology report, PDF page 49](https://dso.nationalgrid.co.uk/downloads/15146/ndp-2026-introduction-methodology.pdf#page=49) |
+| PE-04 and PE-05 | For positive durations, interval mean equals net interval energy divided by elapsed hours. Disjoint intervals at a common measurement boundary may be added with the same sign convention. I independently checked 4 MW × 0.25 h = 1 MWh, 2 MW × 0.25 h = 0.5 MWh, 1 + 0.5 = 1.5 MWh, and the 3 MW half-hour mean. | Construct any profile comparison under explicit toy assumptions. A 0.5 MWh half-hour net amount could include a first-quarter 1 MWh injection if a later withdrawal offsets 0.5 MWh. Incompatible records therefore require the stated common boundary, sign and window and the nonnegative-injection assumption. No dataset or copy of a source plot is needed. |
+
+This decision covers the evidence packet and the scoped use of its passages. The drafted language, executable listing, figure and final citation placement are subject to manuscript review.

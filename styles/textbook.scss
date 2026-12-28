@@ -1,0 +1,117 @@
+/*-- scss:defaults --*/
+$primary: #0e605e;
+$link-color: #0e605e;
+
+/*-- scss:rules --*/
+:root {
+  --qpt-ink: #202c33;
+  --qpt-navy: #193a5a;
+  --qpt-teal: #0e605e;
+  --qpt-muted: #52616c;
+  --qpt-rule: #d7dfe3;
+  --qpt-paper: #fff;
+  --qpt-tint: #f4f7f8;
+  --qpt-serif: Georgia, "Times New Roman", serif;
+  --qpt-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --qpt-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+body {
+  color: var(--qpt-ink);
+  background: var(--qpt-paper);
+  font-family: var(--qpt-serif);
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, #quarto-sidebar, #quarto-margin-sidebar,
+.page-navigation, .quarto-title-meta, .callout-title-container {
+  color: var(--qpt-navy);
+  font-family: var(--qpt-sans);
+  line-height: 1.3;
+}
+
+main h1 {
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+}
+
+main h2 {
+  font-size: 1.45rem;
+  margin-top: 1.8em;
+}
+
+main h3 {
+  font-size: 1.15rem;
+}
+
+main.content :where(section, .callout-body-container) > :is(p, ul, ol, blockquote),
+main.content > :is(p, ul, ol, blockquote) {
+  max-inline-size: 73ch;
+}
+
+main a {
+  color: var(--qpt-teal);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--qpt-teal);
+  outline-offset: 3px;
+}
+
+figcaption, .figure-caption, caption, .table-caption {
+  color: var(--qpt-muted);
+  font-family: var(--qpt-sans);
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+figure, .quarto-figure, .cell, .quarto-float-tbl {
+  margin-block: 1.35rem;
+}
+
+main img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+main pre {
+  padding: .8rem 1rem;
+  border: 1px solid var(--qpt-rule);
+  background: var(--qpt-tint);
+  overflow-x: auto;
+}
+
+main :is(pre, code, kbd) {
+  font-family: var(--qpt-mono);
+}
+
+main .math.display {
+  display: block;
+  padding-block: .2em;
+}
+
+main :is([id^="tbl-"], .cell-output-display, .math.display) {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+main table {
+  font-family: var(--qpt-sans);
+  font-size: .91rem;
+  font-variant-numeric: tabular-nums;
+}
+
+main table thead {
+  border-bottom: 2px solid var(--qpt-rule);
+}
+
+main .callout {
+  border-left-width: .25rem;
+  margin-block: 1.15rem;
+}
+
+@media print {
+  main a { color: #24292c; }
+  pre, figure { break-inside: avoid; }
+}

@@ -1,0 +1,1030 @@
+{
+  "schema_version": 1,
+  "project": {
+    "phase": "phase-09",
+    "phase_status": "batch_approved",
+    "curriculum": "CURRICULUM.yaml",
+    "curriculum_edition": "phase-03-candidate",
+    "curriculum_version": "1.0.0-rc.1",
+    "curriculum_status": "approved",
+    "curriculum_approved_by": "book-author",
+    "updated_on": "2026-12-20",
+    "curriculum_approval": {
+      "author_id": "book-author",
+      "date": "2026-12-11",
+      "decision_ref": "author-chat-2026-12-11-curriculum-1.0.0-rc.1",
+      "version": "1.0.0-rc.1",
+      "curriculum_sha256": "99060625be6f551cb8d7f4c859cb67294e1c0c2bd5ad605fb40dd6bcc6010061"
+    },
+    "production_authorization": {
+      "author_id": "book-author",
+      "date": "2026-12-11",
+      "decision_ref": "author-chat-2026-12-11-phase-08-P01.C01.L01"
+    },
+    "batch_authorization": {
+      "author_id": "book-author",
+      "date": "2026-12-11",
+      "decision_ref": "author-chat-2026-12-11-phase-09-batch",
+      "lesson_ids": [
+        "P01.C01.L02",
+        "P01.C01.L03",
+        "P01.C01.L04"
+      ]
+    }
+  },
+  "workflow": {
+    "default_section_status": "planned",
+    "allowed_statuses": [
+      "planned",
+      "authorized",
+      "researching",
+      "research_review",
+      "ready_to_draft",
+      "drafting",
+      "in_review",
+      "revising",
+      "ready_for_approval",
+      "approved",
+      "blocked",
+      "retired",
+      "batch_review"
+    ],
+    "in_flight_statuses": [
+      "authorized",
+      "researching",
+      "research_review",
+      "ready_to_draft",
+      "drafting",
+      "in_review",
+      "revising",
+      "ready_for_approval",
+      "blocked"
+    ]
+  },
+  "active_section": null,
+  "section_overrides": {
+    "P01.C01.L01": {
+      "status": "approved",
+      "plan": "editorial/sections/P01.C01.L01/plan.yaml",
+      "continuation": "editorial/sections/P01.C01.L01/continuation.md",
+      "research_packet": "editorial/sections/P01.C01.L01/research-packet.md",
+      "draft_basis": {
+        "plan_sha256": "eb8edf3490c7c8a0dc7a58aef217f14ded5c17458cf879fc54b4b714ef26e0b7",
+        "research_packet_sha256": "949e4b4c4c51180b10aaff8e5cffa50c3a73acefcceae1a9515ab86d213bc6a2",
+        "plan_approved_by": "codex-editor",
+        "researcher_id": "codex-editor",
+        "research_reviewed_by": "p08_evidence"
+      },
+      "author_id": "codex-editor",
+      "manuscript": "manuscript/chapters/p01-c01-l01-power-energy-and-units.qmd",
+      "preview_assets": [
+        "manuscript/figures/p01-c01-l01-interval-energy.svg",
+        "companion/src/qpt_lab/quantities.py"
+      ],
+      "reviewer_id": "p08_math",
+      "gates": {
+        "market": true,
+        "independent": true,
+        "research": true,
+        "technical": true,
+        "editorial": true,
+        "plan": true,
+        "citations": true,
+        "quantitative": true,
+        "continuity": true
+      },
+      "reviewed_revision": {
+        "manuscript_sha256": "412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470",
+        "plan_sha256": "eb8edf3490c7c8a0dc7a58aef217f14ded5c17458cf879fc54b4b714ef26e0b7",
+        "research_packet_sha256": "949e4b4c4c51180b10aaff8e5cffa50c3a73acefcceae1a9515ab86d213bc6a2",
+        "findings": "editorial/sections/P01.C01.L01/findings.yaml",
+        "readiness": "editorial/sections/P01.C01.L01/readiness.md",
+        "routing_tags": [
+          "mathematics",
+          "executable_code",
+          "external_claims"
+        ],
+        "reviews": [
+          {
+            "role": "domain",
+            "reviewer_id": "p08_math",
+            "verdict": "pass",
+            "manuscript_sha256": "412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470",
+            "artifact": "editorial/sections/P01.C01.L01/recheck-quantitative.md"
+          },
+          {
+            "role": "mathematics_statistics",
+            "reviewer_id": "p08_math",
+            "verdict": "pass",
+            "manuscript_sha256": "412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470",
+            "artifact": "editorial/sections/P01.C01.L01/recheck-quantitative.md"
+          },
+          {
+            "role": "computational",
+            "reviewer_id": "p08_math",
+            "verdict": "pass",
+            "manuscript_sha256": "412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470",
+            "artifact": "editorial/sections/P01.C01.L01/recheck-quantitative.md"
+          },
+          {
+            "role": "pedagogy_continuity",
+            "reviewer_id": "p08_reader",
+            "verdict": "pass",
+            "manuscript_sha256": "412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470",
+            "artifact": "editorial/sections/P01.C01.L01/recheck-editorial.md"
+          },
+          {
+            "role": "editorial",
+            "reviewer_id": "p08_reader",
+            "verdict": "pass",
+            "manuscript_sha256": "412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470",
+            "artifact": "editorial/sections/P01.C01.L01/recheck-editorial.md"
+          },
+          {
+            "role": "citation_evidence",
+            "reviewer_id": "p08_evidence",
+            "verdict": "pass",
+            "manuscript_sha256": "412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470",
+            "artifact": "editorial/sections/P01.C01.L01/recheck-citations.md"
+          },
+          {
+            "role": "publication",
+            "reviewer_id": "p08_publication",
+            "verdict": "pass",
+            "manuscript_sha256": "412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470",
+            "artifact": "editorial/sections/P01.C01.L01/review-publication.md"
+          }
+        ]
+      },
+      "handoff": "editorial/sections/P01.C01.L01/handoff.md"
+    },
+    "P01.C01.L02": {
+      "status": "approved",
+      "plan": "editorial/sections/P01.C01.L02/plan.yaml",
+      "continuation": "editorial/sections/P01.C01.L02/continuation.md",
+      "research_packet": "editorial/sections/P01.C01.L02/research-packet.md",
+      "draft_basis": {
+        "plan_sha256": "026b040a5246d01243453d4f03ffc0a810d1a8fc1242b7cb540763ccd917ce0b",
+        "research_packet_sha256": "a6723bf1029ac23d32c3e362f6337a2cb50604f987bc336482595aebf17f5cf5",
+        "plan_approved_by": "codex-editor",
+        "researcher_id": "p09_l02_research",
+        "research_reviewed_by": "p09_evidence"
+      },
+      "author_id": "codex-editor",
+      "manuscript": "manuscript/chapters/p01-c01-l02-generation-load-and-metering-boundaries.qmd",
+      "preview_assets": [
+        "manuscript/figures/p01-c01-l02-meter-boundaries.svg"
+      ],
+      "reviewer_id": "p09_quant",
+      "gates": {
+        "technical": true,
+        "independent": true,
+        "market": true,
+        "continuity": true,
+        "editorial": true,
+        "research": true,
+        "plan": true,
+        "citations": true,
+        "quantitative": true
+      },
+      "reviewed_revision": {
+        "manuscript_sha256": "c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780",
+        "plan_sha256": "026b040a5246d01243453d4f03ffc0a810d1a8fc1242b7cb540763ccd917ce0b",
+        "research_packet_sha256": "a6723bf1029ac23d32c3e362f6337a2cb50604f987bc336482595aebf17f5cf5",
+        "findings": "editorial/sections/P01.C01.L02/findings.yaml",
+        "readiness": "editorial/sections/P01.C01.L02/readiness.md",
+        "routing_tags": [
+          "external_claims",
+          "mathematics"
+        ],
+        "reviews": [
+          {
+            "role": "domain",
+            "reviewer_id": "p09_quant",
+            "verdict": "pass",
+            "manuscript_sha256": "c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780",
+            "artifact": "editorial/sections/P01.C01.L02/review-quant.md"
+          },
+          {
+            "role": "mathematics_statistics",
+            "reviewer_id": "p09_quant",
+            "verdict": "pass",
+            "manuscript_sha256": "c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780",
+            "artifact": "editorial/sections/P01.C01.L02/review-quant.md"
+          },
+          {
+            "role": "pedagogy_continuity",
+            "reviewer_id": "p09_quant",
+            "verdict": "pass",
+            "manuscript_sha256": "c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780",
+            "artifact": "editorial/sections/P01.C01.L02/review-quant.md"
+          },
+          {
+            "role": "editorial",
+            "reviewer_id": "p09_quant",
+            "verdict": "pass",
+            "manuscript_sha256": "c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780",
+            "artifact": "editorial/sections/P01.C01.L02/review-quant.md"
+          },
+          {
+            "role": "citation_evidence",
+            "reviewer_id": "p09_evidence",
+            "verdict": "pass",
+            "manuscript_sha256": "c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780",
+            "artifact": "editorial/sections/P01.C01.L02/review-citations.md"
+          },
+          {
+            "role": "publication",
+            "reviewer_id": "p09_render_check",
+            "verdict": "pass",
+            "manuscript_sha256": "c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780",
+            "artifact": "editorial/sections/P01.C01.L02/recheck-publication.md"
+          }
+        ]
+      },
+      "handoff": "editorial/sections/P01.C01.L02/handoff.md"
+    },
+    "P01.C01.L03": {
+      "status": "approved",
+      "plan": "editorial/sections/P01.C01.L03/plan.yaml",
+      "continuation": "editorial/sections/P01.C01.L03/continuation.md",
+      "research_packet": "editorial/sections/P01.C01.L03/research-packet.md",
+      "draft_basis": {
+        "plan_sha256": "f2a34c0ad3f8a70197a5a9db3c25cd285066bbf470a338b65ebc7942e17a5d49",
+        "research_packet_sha256": "4fd96a539e960075f0e157120d92e968de42f0e3fc13e830ee5d7ff38d6eb507",
+        "plan_approved_by": "codex-editor",
+        "researcher_id": "p09_sources",
+        "research_reviewed_by": "p09_render_check"
+      },
+      "author_id": "codex-editor",
+      "manuscript": "manuscript/chapters/p01-c01-l03-frequency-and-instantaneous-balancing.qmd",
+      "preview_assets": [
+        "manuscript/figures/p01-c01-l03-signed-mismatch.svg"
+      ],
+      "reviewer_id": "p09_science",
+      "gates": {
+        "quantitative": true,
+        "plan": true,
+        "continuity": true,
+        "citations": true,
+        "editorial": true,
+        "technical": true,
+        "market": true,
+        "research": true,
+        "independent": true
+      },
+      "reviewed_revision": {
+        "manuscript_sha256": "2da5d440f8c8323321f3774a8eeaa6cadc19e8aaa345d10a4504624da27da5a0",
+        "plan_sha256": "f2a34c0ad3f8a70197a5a9db3c25cd285066bbf470a338b65ebc7942e17a5d49",
+        "research_packet_sha256": "4fd96a539e960075f0e157120d92e968de42f0e3fc13e830ee5d7ff38d6eb507",
+        "findings": "editorial/sections/P01.C01.L03/findings.yaml",
+        "readiness": "editorial/sections/P01.C01.L03/readiness.md",
+        "routing_tags": [
+          "external_claims",
+          "mathematics"
+        ],
+        "reviews": [
+          {
+            "role": "domain",
+            "reviewer_id": "p09_science",
+            "verdict": "pass",
+            "manuscript_sha256": "2da5d440f8c8323321f3774a8eeaa6cadc19e8aaa345d10a4504624da27da5a0",
+            "artifact": "editorial/sections/P01.C01.L03/review-quant.md"
+          },
+          {
+            "role": "mathematics_statistics",
+            "reviewer_id": "p09_science",
+            "verdict": "pass",
+            "manuscript_sha256": "2da5d440f8c8323321f3774a8eeaa6cadc19e8aaa345d10a4504624da27da5a0",
+            "artifact": "editorial/sections/P01.C01.L03/review-quant.md"
+          },
+          {
+            "role": "pedagogy_continuity",
+            "reviewer_id": "p09_science",
+            "verdict": "pass",
+            "manuscript_sha256": "2da5d440f8c8323321f3774a8eeaa6cadc19e8aaa345d10a4504624da27da5a0",
+            "artifact": "editorial/sections/P01.C01.L03/review-quant.md"
+          },
+          {
+            "role": "editorial",
+            "reviewer_id": "p09_science",
+            "verdict": "pass",
+            "manuscript_sha256": "2da5d440f8c8323321f3774a8eeaa6cadc19e8aaa345d10a4504624da27da5a0",
+            "artifact": "editorial/sections/P01.C01.L03/review-quant.md"
+          },
+          {
+            "role": "citation_evidence",
+            "reviewer_id": "p09_render_check",
+            "verdict": "pass",
+            "manuscript_sha256": "2da5d440f8c8323321f3774a8eeaa6cadc19e8aaa345d10a4504624da27da5a0",
+            "artifact": "editorial/sections/P01.C01.L03/review-citations.md"
+          },
+          {
+            "role": "publication",
+            "reviewer_id": "p09_render_check",
+            "verdict": "pass",
+            "manuscript_sha256": "2da5d440f8c8323321f3774a8eeaa6cadc19e8aaa345d10a4504624da27da5a0",
+            "artifact": "editorial/sections/P01.C01.L03/review-publication.md"
+          }
+        ]
+      },
+      "handoff": "editorial/sections/P01.C01.L03/handoff.md"
+    },
+    "P01.C01.L04": {
+      "status": "approved",
+      "plan": "editorial/sections/P01.C01.L04/plan.yaml",
+      "continuation": "editorial/sections/P01.C01.L04/continuation.md",
+      "research_packet": "editorial/sections/P01.C01.L04/research-packet.md",
+      "draft_basis": {
+        "plan_sha256": "b36d64c3b214260b714797e04309bc4aee89d7ece9850930bb9b474ef5f70558",
+        "research_packet_sha256": "f96ae15baff12f6fe34ce6a0befde5507055de084423a1de5ebefc36e3afbc41",
+        "plan_approved_by": "codex-editor",
+        "researcher_id": "p09_sources",
+        "research_reviewed_by": "p09_render_check"
+      },
+      "author_id": "codex-editor",
+      "manuscript": "manuscript/chapters/p01-c01-l04-delivery-profiles-and-flexibility.qmd",
+      "preview_assets": [
+        "manuscript/figures/p01-c01-l04-delivery-profiles.svg",
+        "companion/src/qpt_lab/quantities.py"
+      ],
+      "reviewer_id": "p09_final_science",
+      "gates": {
+        "editorial": true,
+        "quantitative": true,
+        "plan": true,
+        "independent": true,
+        "citations": true,
+        "research": true,
+        "continuity": true,
+        "market": true,
+        "technical": true
+      },
+      "reviewed_revision": {
+        "manuscript_sha256": "787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea",
+        "plan_sha256": "b36d64c3b214260b714797e04309bc4aee89d7ece9850930bb9b474ef5f70558",
+        "research_packet_sha256": "f96ae15baff12f6fe34ce6a0befde5507055de084423a1de5ebefc36e3afbc41",
+        "findings": "editorial/sections/P01.C01.L04/findings.yaml",
+        "readiness": "editorial/sections/P01.C01.L04/readiness.md",
+        "routing_tags": [
+          "external_claims",
+          "mathematics",
+          "executable_code"
+        ],
+        "reviews": [
+          {
+            "role": "domain",
+            "reviewer_id": "p09_final_science",
+            "verdict": "pass",
+            "manuscript_sha256": "787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea",
+            "artifact": "editorial/sections/P01.C01.L04/review-quant.md"
+          },
+          {
+            "role": "mathematics_statistics",
+            "reviewer_id": "p09_final_science",
+            "verdict": "pass",
+            "manuscript_sha256": "787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea",
+            "artifact": "editorial/sections/P01.C01.L04/review-quant.md"
+          },
+          {
+            "role": "pedagogy_continuity",
+            "reviewer_id": "p09_final_science",
+            "verdict": "pass",
+            "manuscript_sha256": "787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea",
+            "artifact": "editorial/sections/P01.C01.L04/review-quant.md"
+          },
+          {
+            "role": "editorial",
+            "reviewer_id": "p09_final_science",
+            "verdict": "pass",
+            "manuscript_sha256": "787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea",
+            "artifact": "editorial/sections/P01.C01.L04/review-quant.md"
+          },
+          {
+            "role": "computational",
+            "reviewer_id": "p09_final_science",
+            "verdict": "pass",
+            "manuscript_sha256": "787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea",
+            "artifact": "editorial/sections/P01.C01.L04/review-quant.md"
+          },
+          {
+            "role": "citation_evidence",
+            "reviewer_id": "p09_final_render",
+            "verdict": "pass",
+            "manuscript_sha256": "787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea",
+            "artifact": "editorial/sections/P01.C01.L04/review-citations.md"
+          },
+          {
+            "role": "publication",
+            "reviewer_id": "p09_final_render",
+            "verdict": "pass",
+            "manuscript_sha256": "787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea",
+            "artifact": "editorial/sections/P01.C01.L04/review-publication.md"
+          }
+        ]
+      },
+      "handoff": "editorial/sections/P01.C01.L04/handoff.md"
+    }
+  },
+  "research_library": {
+    "phase": "phase-04",
+    "status": "provisional_awaiting_author_review",
+    "mapping_status": "provisional",
+    "curriculum_version": "1.0.0-rc.1",
+    "updated_on": "2026-12-02",
+    "report": "reviews/phase-04/final-research-readiness-report.md",
+    "continuation": "research/research-queue.yaml"
+  },
+  "editorial_publication": {
+    "phase": "phase-05",
+    "status": "provisional_awaiting_author_review",
+    "curriculum_version": "1.0.0-rc.1",
+    "updated_on": "2026-12-28",
+    "verified_on": "2026-12-22",
+    "report": "reviews/phase-05/final-editorial-readiness-report.md",
+    "calibration": "editorial/calibration-samples/calibration-review.md"
+  },
+  "computational_laboratory": {
+    "phase": "phase-06",
+    "status": "provisional_awaiting_author_review",
+    "curriculum_version": "1.0.0-rc.1",
+    "updated_on": "2026-12-10",
+    "authorization": "CON-012",
+    "report": "reviews/phase-06/final-computational-readiness-report.md",
+    "protocols": "experiments/manifests/calibration.yaml"
+  },
+  "manuscript_workflow": {
+    "phase": "phase-07",
+    "status": "provisional_awaiting_author_review",
+    "curriculum_version": "1.0.0-rc.1",
+    "curriculum_sha256": "99060625be6f551cb8d7f4c859cb67294e1c0c2bd5ad605fb40dd6bcc6010061",
+    "updated_on": "2026-12-11",
+    "authorization": "CON-014",
+    "report": "reviews/phase-07/final-manuscript-readiness-report.md",
+    "dry_run": "reviews/phase-07/orchestration-dry-run.md",
+    "curriculum_package": "reviews/phase-07/curriculum-approval-package.md",
+    "first_lesson_package": "reviews/phase-07/first-lesson-readiness.md",
+    "first_proposed_lesson": "P01.C01.L01"
+  },
+  "history": [
+    {
+      "date": "2026-11-28",
+      "event": "phase_0_initialized",
+      "actor": "codex",
+      "note": "All curriculum sections inherit planned status; no section is authorized."
+    },
+    {
+      "date": "2026-11-28",
+      "event": "phase_02_proposed",
+      "actor": "codex",
+      "note": "The proposed curriculum and teaching standards await explicit author approval. No lesson is authorized."
+    },
+    {
+      "date": "2026-11-28",
+      "event": "phase_03_candidate_prepared",
+      "actor": "codex",
+      "note": "Independent specialist review and in-scope revisions prepared candidate 1.0.0-rc.1 for author review."
+    },
+    {
+      "date": "2026-12-02",
+      "event": "phase_04_provisional_library_prepared",
+      "actor": "codex",
+      "note": "Research library, mapping, independent audits and readiness report prepared against the unapproved curriculum candidate. The project and section authorization gates remain closed."
+    },
+    {
+      "date": "2026-12-07",
+      "event": "phase_05_provisional_editorial_publication_prepared",
+      "actor": "codex",
+      "note": "Editorial and publication standards and four isolated samples prepared under CON-011. Independent reviews, repository validation and final Quarto HTML and PDF checks are recorded. Curriculum approval and manuscript authorization remain pending."
+    },
+    {
+      "date": "2026-12-10",
+      "event": "phase_06_provisional_computational_laboratory_prepared",
+      "actor": "codex",
+      "note": "The locked laboratory, dataset register and five synthetic calibrations are ready for review under CON-012. Independent reviews, fixture and execution checks and HTML renders are recorded. No lesson or subsequent phase was authorized."
+    },
+    {
+      "date": "2026-12-11",
+      "event": "phase_07_provisional_manuscript_workflow_prepared",
+      "actor": "codex",
+      "note": "The one-lesson workflow, author packages and independent rehearsal evidence are ready for review under CON-014. Exact curriculum approval and separate Phase 08 authorization for P01.C01.L01 are pending."
+    },
+    {
+      "date": "2026-12-11",
+      "event": "curriculum_candidate_approved",
+      "actor": "book-author",
+      "note": "The author approved the identified 1.0.0-rc.1 fingerprint in chat."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "planned",
+      "to_status": "authorized",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "The author separately authorized Phase 08 production of this first lesson in chat.",
+      "author_decision": {
+        "author_id": "book-author",
+        "date": "2026-12-11",
+        "decision_ref": "author-chat-2026-12-11-phase-08-P01.C01.L01",
+        "kind": "lesson_authorization",
+        "lesson_id": "P01.C01.L01"
+      }
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "authorized",
+      "to_status": "researching",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Bounded plan recorded and source questions authorized."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "researching",
+      "to_status": "research_review",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Submitted the scoped claim matrix and three verified source notes for independent review."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "research_review",
+      "to_status": "ready_to_draft",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Accepted the independently reviewed packet and approved the lesson plan. Independently checked unit conversion, signed-flow comparison and revised interval arithmetic."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "ready_to_draft",
+      "to_status": "drafting",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Opened the single authorized manuscript path and its declared preview assets."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "drafting",
+      "to_status": "in_review",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Submitted complete 30b395155053128912d4ddc048a9d01a857611b864b7c6e43de2847a1e9efb5e draft for independent review."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "in_review",
+      "to_status": "revising",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Independent technical, evidence and reader checks received; initial preview exposed failed listing execution. Correct and re-review."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "revising",
+      "to_status": "in_review",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Submitted corrected cases, scoped rating wording, learner orientation, exercise wording and executable fence for independent re-review: 5920cf178e8363e6daeb2bdfa97e56136325e590373588517f61dec6fed60a12."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "in_review",
+      "to_status": "revising",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Independent narrow-preview inspection found overflow in the worked conversion. Revise typesetting before final review."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "revising",
+      "to_status": "in_review",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Submitted split time conversion and numbered equation to address independent narrow-view finding: 412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "in_review",
+      "to_status": "revising",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Exact final revision rechecked by independent reviewers. All findings closed. Assemble author handoff."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "revising",
+      "to_status": "ready_for_approval",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Validated, rendered and independently rechecked the exact revision. Presented this lesson for the author's decision."
+    },
+    {
+      "event": "phase_09_batch_requested",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "planned_lessons": [
+        "P01.C01.L02",
+        "P01.C01.L03",
+        "P01.C01.L04"
+      ],
+      "pending_prerequisite_approval": "P01.C01.L01",
+      "note": "The author authorized sequential production of the next three lessons and preserved the prior lesson's approval gate. Verified the reviewed P01.C01.L01 manuscript fingerprint and found no unresolved review findings. Lesson production is pending the author's decision on P01.C01.L01."
+    },
+    {
+      "section_id": "P01.C01.L01",
+      "from_status": "ready_for_approval",
+      "to_status": "approved",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Recorded explicit author approval of the exact reviewed first lesson.",
+      "manuscript": "manuscript/chapters/p01-c01-l01-power-energy-and-units.qmd",
+      "manuscript_sha256": "412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470",
+      "author_decision": {
+        "kind": "lesson_approval",
+        "lesson_id": "P01.C01.L01",
+        "author_id": "book-author",
+        "decision_ref": "author-chat-2026-12-11-approve-P01.C01.L01",
+        "date": "2026-12-11",
+        "manuscript_sha256": "412e2119532615b4a699651622ef3272d46f662405b201a70e13a2818bb67470"
+      }
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "planned",
+      "to_status": "authorized",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Activated the first item of the expressly authorized three-lesson Phase 09 request after approval of its prerequisite.",
+      "author_decision": {
+        "kind": "lesson_authorization",
+        "lesson_id": "P01.C01.L02",
+        "author_id": "book-author",
+        "decision_ref": "author-chat-2026-12-11-phase-09-batch-P01.C01.L02",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "authorized",
+      "to_status": "researching",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Research opened against the scoped plan and approved prerequisite."
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "researching",
+      "to_status": "research_review",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Submitted the scoped source packet."
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "research_review",
+      "to_status": "ready_to_draft",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Approved bounded plan and independently checked evidence."
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "ready_to_draft",
+      "to_status": "drafting",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Opened exactly one editable lesson."
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "drafting",
+      "to_status": "in_review",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Submitted manuscript c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780 for independent review."
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "in_review",
+      "to_status": "revising",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Clarify solution reasoning and keep heat dissipation inside the figure boundary."
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "revising",
+      "to_status": "in_review",
+      "actor": "codex-editor",
+      "date": "2026-12-11",
+      "note": "Submitted manuscript c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780 for independent review."
+    },
+    {
+      "event": "phase_09_scoped_batch_opened",
+      "date": "2026-12-11",
+      "actor": "codex-editor",
+      "note": "Opened the recorded three-lesson request after individual author approval of P01.C01.L01. Each validated lesson may be held for individual author review without occupying the editable slot."
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "in_review",
+      "to_status": "revising",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Recorded independent final checks and assembled the author package."
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "revising",
+      "to_status": "ready_for_approval",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "All applicable technical gates passed on the exact artifact."
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "ready_for_approval",
+      "to_status": "batch_review",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Released the one editable slot under the scoped batch, keeping this reviewed revision unapproved."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "planned",
+      "to_status": "authorized",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Opened the next item under the author's scoped Phase 09 decision.",
+      "author_decision": {
+        "kind": "lesson_authorization",
+        "lesson_id": "P01.C01.L03",
+        "author_id": "book-author",
+        "date": "2026-12-11",
+        "decision_ref": "author-chat-2026-12-11-phase-09-batch-P01.C01.L03"
+      }
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "authorized",
+      "to_status": "researching",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Opened research against the bounded plan."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "researching",
+      "to_status": "research_review",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Submitted the scoped source packet."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "research_review",
+      "to_status": "ready_to_draft",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Approved bounded plan and independently checked evidence."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "ready_to_draft",
+      "to_status": "drafting",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Opened exactly one editable lesson."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "drafting",
+      "to_status": "in_review",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Submitted manuscript e56c6b95cfa30788fe40f115b554767f21a8da50552515f1dff8af3af52257d9 for independent review."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "in_review",
+      "to_status": "revising",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Tighten coherent-area assumptions, separate interval accounting from the physical calculation, and narrow source attribution."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "revising",
+      "to_status": "in_review",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Submitted manuscript ec679858d94488f3edbd4b8d99838ffde05e782e99bbf4a26f0ad380740ba182 for independent review."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "in_review",
+      "to_status": "revising",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Compact the case table for the independently reported narrow-screen overflow."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "revising",
+      "to_status": "in_review",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Submitted manuscript 2da5d440f8c8323321f3774a8eeaa6cadc19e8aaa345d10a4504624da27da5a0 for independent review."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "in_review",
+      "to_status": "revising",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Recorded independent final checks and assembled the author package."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "revising",
+      "to_status": "ready_for_approval",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "All applicable technical gates passed on the exact artifact."
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "ready_for_approval",
+      "to_status": "batch_review",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Released the one editable slot under the scoped batch, keeping this reviewed revision unapproved."
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "planned",
+      "to_status": "authorized",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Opened the next item under the author's scoped Phase 09 decision.",
+      "author_decision": {
+        "kind": "lesson_authorization",
+        "lesson_id": "P01.C01.L04",
+        "author_id": "book-author",
+        "date": "2026-12-11",
+        "decision_ref": "author-chat-2026-12-11-phase-09-batch-P01.C01.L04"
+      }
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "authorized",
+      "to_status": "researching",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Opened research against the bounded plan."
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "researching",
+      "to_status": "research_review",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Submitted the scoped source packet."
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "research_review",
+      "to_status": "ready_to_draft",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Approved bounded plan and independently checked evidence."
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "ready_to_draft",
+      "to_status": "drafting",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Opened exactly one editable lesson."
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "drafting",
+      "to_status": "in_review",
+      "actor": "codex-editor",
+      "date": "2026-12-18",
+      "note": "Submitted manuscript 65aa51953c9d12fbd3d1890431f768174a18215fa4e83c3f8dadf97bc3575dd8 for independent review."
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "in_review",
+      "to_status": "revising",
+      "actor": "codex-editor",
+      "date": "2026-12-20",
+      "note": "Clarify continuous modulation in the industrial example and carry forward L02's boundary method without implying a shared site."
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "revising",
+      "to_status": "in_review",
+      "actor": "codex-editor",
+      "date": "2026-12-20",
+      "note": "Submitted manuscript 787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea for independent review."
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "in_review",
+      "to_status": "revising",
+      "actor": "codex-editor",
+      "date": "2026-12-20",
+      "note": "Recorded independent final checks and assembled the author package."
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "revising",
+      "to_status": "ready_for_approval",
+      "actor": "codex-editor",
+      "date": "2026-12-20",
+      "note": "All applicable technical gates passed on the exact artifact."
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "ready_for_approval",
+      "to_status": "batch_review",
+      "actor": "codex-editor",
+      "date": "2026-12-20",
+      "note": "Released the one editable slot under the scoped batch, keeping this reviewed revision unapproved."
+    },
+    {
+      "event": "phase_09_batch_ready_for_author_review",
+      "actor": "codex-editor",
+      "date": "2026-12-20",
+      "lesson_ids": [
+        "P01.C01.L02",
+        "P01.C01.L03",
+        "P01.C01.L04"
+      ],
+      "note": "Completed exactly three technical release gates, rechecked each exact draft independently and inspected the combined private HTML. All three await individual author approval."
+    },
+    {
+      "section_id": "P01.C01.L02",
+      "from_status": "batch_review",
+      "to_status": "approved",
+      "actor": "codex-editor",
+      "date": "2026-12-20",
+      "note": "Recorded the explicit author approval for this exact reviewed lesson from the Phase 09 approval message.",
+      "manuscript": "manuscript/chapters/p01-c01-l02-generation-load-and-metering-boundaries.qmd",
+      "manuscript_sha256": "c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780",
+      "author_decision": {
+        "kind": "lesson_approval",
+        "lesson_id": "P01.C01.L02",
+        "author_id": "book-author",
+        "date": "2026-12-20",
+        "decision_ref": "author-chat-2026-12-20-approve-phase-09-P01.C01.L02",
+        "manuscript_sha256": "c247e3428c0aa5effacc65b7c9b287beff00469f75f275d900f95eb3b156d780"
+      }
+    },
+    {
+      "section_id": "P01.C01.L03",
+      "from_status": "batch_review",
+      "to_status": "approved",
+      "actor": "codex-editor",
+      "date": "2026-12-20",
+      "note": "Recorded the explicit author approval for this exact reviewed lesson from the Phase 09 approval message.",
+      "manuscript": "manuscript/chapters/p01-c01-l03-frequency-and-instantaneous-balancing.qmd",
+      "manuscript_sha256": "2da5d440f8c8323321f3774a8eeaa6cadc19e8aaa345d10a4504624da27da5a0",
+      "author_decision": {
+        "kind": "lesson_approval",
+        "lesson_id": "P01.C01.L03",
+        "author_id": "book-author",
+        "date": "2026-12-20",
+        "decision_ref": "author-chat-2026-12-20-approve-phase-09-P01.C01.L03",
+        "manuscript_sha256": "2da5d440f8c8323321f3774a8eeaa6cadc19e8aaa345d10a4504624da27da5a0"
+      }
+    },
+    {
+      "section_id": "P01.C01.L04",
+      "from_status": "batch_review",
+      "to_status": "approved",
+      "actor": "codex-editor",
+      "date": "2026-12-20",
+      "note": "Recorded the explicit author approval for this exact reviewed lesson from the Phase 09 approval message.",
+      "manuscript": "manuscript/chapters/p01-c01-l04-delivery-profiles-and-flexibility.qmd",
+      "manuscript_sha256": "787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea",
+      "author_decision": {
+        "kind": "lesson_approval",
+        "lesson_id": "P01.C01.L04",
+        "author_id": "book-author",
+        "date": "2026-12-20",
+        "decision_ref": "author-chat-2026-12-20-approve-phase-09-P01.C01.L04",
+        "manuscript_sha256": "787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea"
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "event": "phase_05_provisional_recheck_completed",
+      "actor": "codex-editor",
+      "note": "Recorded the independent editorial, domain and publication checks, validation and calibration renders under CON-020. The Phase 05 standards await author review. Existing curriculum and lesson approval records remain in effect."
+    }
+  ]
+}

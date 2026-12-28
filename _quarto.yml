@@ -1,0 +1,56 @@
+project:
+  type: book
+  output-dir: _book
+  render:
+    - index.qmd
+    - references.qmd
+
+book:
+  title: "Quantitative Power Trading"
+  subtitle: "Forecasting, Machine Learning and Optimization in European Electricity Markets"
+  description: "A quantitative textbook on the physics, economics, forecasting and decisions behind electricity trading in Germany and interconnected Europe."
+  output-file: "quantitative-power-trading"
+  page-navigation: true
+  search: true
+  chapters:
+    - index.qmd
+    - references.qmd
+
+bibliography: references/references.bib
+link-citations: true
+cite-method: citeproc
+
+execute:
+  freeze: auto
+  error: false
+  warning: true
+
+crossref:
+  chapters: true
+  fig-title: Figure
+  tbl-title: Table
+  eq-prefix: Equation
+  lst-title: Listing
+
+format:
+  html:
+    theme: [default, styles/textbook.scss]
+    html-math-method: mathjax
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: false
+    code-overflow: wrap
+  pdf:
+    documentclass: scrreprt
+    pdf-engine: lualatex
+    papersize: a4
+    fontsize: 11pt
+    geometry: [left=25mm, right=25mm, top=20mm, bottom=22mm]
+    linestretch: 1.07
+    include-in-header: styles/textbook.tex
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    keep-tex: false
+

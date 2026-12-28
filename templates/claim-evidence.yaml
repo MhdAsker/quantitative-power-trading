@@ -1,0 +1,7 @@
+{
+  "id": null, "lesson_id": null, "type": null, "statement": null,
+  "evidence": [{"source_id": null, "locator": null, "support": "direct"}],
+  "market": null, "period": null, "assumptions": [], "limitations": [],
+  "verification_status": "pending", "independent_review_status": "pending",
+  "researcher": null, "reviewer": null, "verified_on": null
+}

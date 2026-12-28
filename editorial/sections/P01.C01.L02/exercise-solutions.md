@@ -1,0 +1,5 @@
+# Exercise solutions · P01.C01.L02
+
+1. Changing the customer delivery to 99 MWh while retaining 103 MWh of injection gives a 4 MWh residual. With 3 MWh of independently known branch dissipation, a 1 MWh additional withdrawal inside the branch closes the balance, since 103 = 99 + 3 + 1 MWh. If there are no other flows, changes in stored energy or measurement issues, the inferred loss would instead be 4 MWh. The two interpretations use different assumptions.
+2. The station boundary records 105 MWh at generator terminals and 103 MWh at export because 2 MWh supply auxiliaries. The branch boundary records 103 MWh at entry and 100 MWh at the load because 3 MWh dissipate there. All quantities refer to the same hour. The 3 MWh becomes an unexplained residual if periods or endpoints differ, a flow is omitted, or the branch's stored-energy change is unknown.
+3. Request the same-hour energy from the on-site generator to the factory's internal bus. Under the stated no-export, no-storage and no-internal-loss assumptions, add the measured 5 MWh at that point to the 7 MWh at the grid meter to recover 12 MWh of process use.

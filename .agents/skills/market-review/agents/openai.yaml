@@ -1,0 +1,4 @@
+interface:
+  display_name: "Market Review"
+  short_description: "Review time-sensitive market claims"
+  default_prompt: "Use $market-review to verify market claims in the authorized section."

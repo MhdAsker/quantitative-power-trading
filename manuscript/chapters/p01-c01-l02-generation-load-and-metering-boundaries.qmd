@@ -1,0 +1,61 @@
+---
+title: "Generation, load and metering boundaries"
+lesson-id: P01.C01.L02
+chapter-id: P01.C01
+lesson-anchor: sec-p01-c01-l02
+data-basis: illustrative
+---
+
+## Generation, load and metering boundaries {#sec-p01-c01-l02}
+
+A generator injects 103 MWh in one hour. At the other end of the network segment, a customer takes 100 MWh in the same hour. Both readings can be correct. The intervening equipment can dissipate energy, and a meter near the generator records a different transfer from a meter at the customer's connection. To reconcile the readings, mark where each measurement is made and account for what happens between those points.
+
+The distinction between MW and MWh from @sec-p01-c01-l01 gives us a common energy unit. This lesson adds a spatial question to the time question. You will reconcile supply, use and loss across a stated boundary, then explain why changing the place of measurement can change the total even when the elapsed time and the underlying physical flows stay the same.
+
+### Meter position gives the quantity its meaning
+
+Electrical generation converts energy from another form into electrical energy. A load draws electrical energy for an end use or for operating equipment. At a station, one set of equipment can produce electricity while another set draws some of that output. Imagine a generator and an electrically driven cooling pump at the same plant. A reading at the generator terminals includes electricity available to the pump as well as electricity available for export. The grid connection sees whatever remains after the pump and any other demands or losses inside the plant are accounted for.
+
+An accounting boundary is the line drawn around the equipment whose flows we intend to reconcile. Specify the interval and a direction for every crossing. A meter measures at a connection on that line or at a known position relative to it. Within the boundary, separate electricity used by equipment from the electrical energy dissipated during transfer. An auxiliary pump uses electricity to do work for the plant. A resistive conductor dissipates electrical energy as heat during transmission. Both reduce the amount available to the next meter, but each belongs in a different part of a useful account [@nged_what_causes_losses, Technical Losses and Variable Losses].
+
+For the illustrative station, gross output means electricity measured at the generator terminals. Net export means electricity sent from the plant to the network. The difference is 2 MWh of auxiliary use in the worked case, where station transformer losses and other internal flows are set to zero. A different station or reporting convention can place another device between the two measurement points. The names “gross” and “net” are therefore incomplete instructions unless the starting point and the deducted quantities are specified.
+
+### Close the account before interpreting a difference
+
+Draw a boundary around a simple branch with one entry and one exit. Let $E_{\mathrm{in}}$ be electrical energy entering the branch and $E_{\mathrm{out}}$ electrical energy leaving at the customer connection, both in MWh over the same hour. Use nonnegative magnitudes for these directed flows. Let $E_{\mathrm{loss}}$ be electrical energy dissipated within the branch over that hour. In this example there is no other transfer across the boundary and no net change in electrical energy stored within it. Conservation allocates the entering energy to exit energy and dissipation. Rearranging gives the delivered quantity:
+
+$$
+E_{\mathrm{out}} = E_{\mathrm{in}}-E_{\mathrm{loss}}.
+$$ {#eq-p01-c01-l02-delivery}
+
+This balance treats loss as conversion of electrical energy into another form inside the selected boundary. It does not imply destruction of energy. If the branch boundary takes in 103 MWh and delivers 100 MWh, then @eq-p01-c01-l02-delivery gives $103-100=3$ MWh dissipated under the stated assumptions. If the same boundary also enclosed a storage device that finished the hour with more stored energy, its contribution could no longer be set to zero. The account would need a stored-energy term. The subtraction still gives a residual, but the residual alone would no longer identify branch dissipation.
+
+![Illustrative one-hour account from station terminals to customer connection.](../figures/p01-c01-l02-meter-boundaries.svg){#fig-p01-c01-l02-meter-boundaries fig-alt="Station gross output is 105 MWh. Auxiliaries use 2 MWh. The branch takes in 103 MWh, dissipates 3 MWh and delivers 100 MWh to the load."}
+
+The two circles in @fig-p01-c01-l02-meter-boundaries represent the branch entry and exit meters. Move the first meter back to the generator terminals and the same hour now begins with 105 MWh. Across the station segment, 2 MWh supply auxiliaries, leaving 103 MWh of net export. Across the branch, 3 MWh dissipate, leaving 100 MWh at the load. Combining the accounts gives $105=2+3+100$ MWh. The intermediate 103 MWh is the output of one account and the input to the next. It is an internal transfer in the combined account, so it is counted at neither endpoint of that combined boundary.
+
+| Account | Energy entering (MWh) | Assigned inside boundary (MWh) | Energy leaving (MWh) |
+|---|---:|---|---:|
+| Station, from generator terminals to export | 105 | 2 auxiliary use | 103 |
+| Network branch | 103 | 3 physical loss | 100 |
+| Combined station and branch | 105 | 2 auxiliary use and 3 physical loss | 100 |
+
+If you express the branch loss as a share of energy entering the branch, the denominator is 103 MWh. The illustrative ratio is about 2.91%. Dividing the same loss by 100 MWh instead answers how much extra energy entered per unit delivered, which is 3%. Using 105 MWh changes the scope to the gross station basis. Similarly, the 5 MWh difference between station terminals and customer receipt includes auxiliary use. Calling all 5 MWh a network loss would assign plant consumption to equipment lying outside the plant.
+
+### Use the boundary when reading German market data
+
+Bundesnetzagentur's SMARD explainer describes its net generation series as electricity fed into the general supply network after excluding generating installations' own use. It explains electricity consumption on a grid basis and gives directly used private solar energy as an example outside that boundary [@bnetza_smard_generation_consumption, generation and consumption definitions]. The distinction matters when comparing published generation with asset or site data. A plant log at generator terminals and a net grid feed-in series describe different points. A site's grid withdrawal and its internal process use can also differ even if both measures use MWh.
+
+For an illustrative factory during one hour, suppose its processes use 12 MWh and an on-site generator supplies 5 MWh of that use directly. Assume no storage, export or internal loss. The connection imports $12-5=7$ MWh. A buyer checking the amount drawn from the public system should look for a figure on the 7 MWh basis. An engineer assessing the energy required for the process needs the 12 MWh basis. The 5 MWh of local supply disappears from neither the physical account nor the factory's energy requirement. It simply does not cross the public-grid meter in this example.
+
+If an operational comparison leaves a difference, first reconcile meter locations, intervals and directions. Next ask whether all flows are listed and whether some electrical energy was stored or released inside the boundary. Finally check whether the input values are metered, estimated or corrected, and on what basis. An engineering source can describe a physical loss mechanism while a reporting source defines an aggregate that contains other effects. The National Grid Electricity Distribution discussion of technical and nontechnical categories illustrates why it is prudent to preserve an unexplained difference as a residual until its cause is verified [@nged_what_causes_losses, opening definition and loss categories].
+
+A market position is a separate record to align with the appropriate measured quantity. In the example, a comparison on the injection side uses 103 MWh and a comparison at the receiving connection uses 100 MWh. The branch calculation does not establish how any contract allocates its loss or which quantity a market operator settles. That depends on the specified delivery and metering basis. This distinction keeps a physical energy account from being mistaken for a commercial settlement calculation.
+
+### Exercises
+
+1. Change the customer delivery to 99 MWh and retain 103 MWh of injection. Find the residual. If an independent measurement establishes 3 MWh of branch dissipation, what additional withdrawal would close this account under the other assumptions?
+2. Explain why 105 MWh at the generator terminals, 103 MWh at the grid entry and 100 MWh at the load can all be valid for the same hour. State where the two deductions belong and what would make the deduction of 3 MWh ambiguous.
+3. Use the factory example to distinguish public-grid withdrawal from process use. If you have only the public-grid meter, explain which additional measurement you would request to recover process use under the given assumptions.
+
+The reconciled ledger says how much crossed each point during an hour. It leaves open how injection and withdrawal were distributed within that hour. To understand why balancing must be continuous, we next need to examine the difference between supply and demand as it occurs.

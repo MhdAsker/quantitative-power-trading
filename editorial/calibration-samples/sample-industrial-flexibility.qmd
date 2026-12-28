@@ -1,0 +1,76 @@
+---
+title: "Move an industrial task without moving its deadline"
+calibration-id: cal-industrial
+data-basis: illustrative
+jupyter: python3
+---
+
+*Provisional editorial calibration sample.*
+
+A plant scheduler can lower the energy component of an electricity bill by moving a task into a cheaper interval if production can finish on time. The comparison is meaningful when both schedules complete the same work. In this example a synthetic process needs the same amount of electricity per batch wherever it operates. The nonshiftable demand continues while the task moves.
+
+## Set a process boundary and a meter boundary {#sec-cal-industrial-constraints}
+
+Let $\mathcal{T}=\{0,1\}$ be the two eligible delivery intervals, each of duration $\Delta t_t=1$ h. The task is due by the end of interval 1 and can pause and resume freely within its window. For this fixed-throughput illustration, completing the same batch means allocating $E^{\mathrm{req}}=1.0$ MWh to the process before the deadline. Powers are constant within each interval. The process power $P_t^{\mathrm{proc}}$ lies between 0 and 1 MW. The nonshiftable demand $D_t^{\mathrm{fixed}}$ is 0.30 MW in both intervals. The meter import power $D_t^{\mathrm{ind}}$ is limited to 1.30 MW. The model assumes all demand is supplied by the grid.
+
+$$
+\begin{aligned}
+\sum_{t\in\mathcal{T}}P_t^{\mathrm{proc}}\Delta t_t &= E^{\mathrm{req}},\\
+D_t^{\mathrm{ind}} &= D_t^{\mathrm{fixed}}+P_t^{\mathrm{proc}},\\
+0\leq P_t^{\mathrm{proc}} &\leq 1\ \mathrm{MW}, \quad
+D_t^{\mathrm{ind}}\leq 1.30\ \mathrm{MW}
+\qquad (t\in\mathcal{T}).
+\end{aligned}
+$$ {#eq-cal-industrial-feasibility}
+
+The first constraint in @eq-cal-industrial-feasibility preserves process energy across the eligible window. The meter constraint applies to the whole plant even though only one task can move. Let $p_t$ be the variable procurement price in EUR/MWh, assumed known at the scheduling decision. Over this window the meter cost is
+
+$$
+c = \sum_{t\in\mathcal T} p_t D_t^{\mathrm{ind}}\Delta t_t .
+$$ {#eq-cal-industrial-cost}
+
+Each term multiplies an energy price by imported energy, so $c$ is measured in EUR.
+
+## Check the savings at the site meter
+
+::: {.callout-note title="Worked example · Illustrative task and energy prices"}
+Pay 40 EUR/MWh in interval 0 and 100 EUR/MWh in interval 1. A baseline process schedule of 0.50 MW in each hour gives 0.80 MWh of metered energy per interval. By @eq-cal-industrial-cost, the baseline costs $40\times0.80+100\times0.80=112$ EUR.
+
+Running the task at 1.00 MW in the first hour and 0 MW in the second gives meter imports of 1.30 and 0.30 MWh. This schedule meets the process requirement and exactly reaches the site import limit in interval 0. Its cost is $40\times1.30+100\times0.30=82$ EUR. The difference is 30 EUR, since 0.50 MWh moves from the 100 EUR/MWh slot to the 40 EUR/MWh slot while the total meter energy stays at 1.60 MWh.
+:::
+
+The target task needs 1 MWh in total. Every feasible MWh shifted from interval 1 to interval 0 reduces cost by the 60 EUR/MWh price difference. The least-cost schedule therefore uses as much of interval 0 as the process and site limits allow. @lst-cal-industrial-schedule checks feasibility for both schedules before it compares their costs.
+
+```{python}
+#| label: lst-cal-industrial-schedule
+#| lst-cap: "Test process and meter constraints before comparing procurement costs."
+from math import isclose
+
+duration_hours = 1.0
+required_process_energy_mwh = 1.0
+fixed_demand_mw = 0.30
+process_limit_mw = 1.0
+meter_limit_mw = 1.30
+prices_eur_per_mwh = [40, 100]
+
+def schedule_cost_eur(process_power_mw):
+    assert all(0 <= power <= process_limit_mw for power in process_power_mw)
+    assert isclose(sum(process_power_mw) * duration_hours, required_process_energy_mwh,
+                   rel_tol=0.0, abs_tol=1e-12)
+    industrial_demand_mw = [fixed_demand_mw + power for power in process_power_mw]
+    assert all(power <= meter_limit_mw + 1e-12 for power in industrial_demand_mw)
+    return sum(
+        price * power * duration_hours
+        for price, power in zip(prices_eur_per_mwh, industrial_demand_mw, strict=True)
+    )
+
+baseline_cost_eur = schedule_cost_eur([0.50, 0.50])
+shifted_cost_eur = schedule_cost_eur([1.00, 0.00])
+print(f"Baseline: {baseline_cost_eur:.2f} EUR")
+print(f"Shifted: {shifted_cost_eur:.2f} EUR")
+print(f"Difference: {baseline_cost_eur - shifted_cost_eur:.2f} EUR")
+```
+
+Conserving process energy stands for identical service only under the stated assumptions. Real equipment can require minimum runtimes, buffer inventories, upstream material or a particular processing sequence. @summerbell2017_cement_dsm [§2.3.2] model a cement plant with silo limits that constrain when milling can move. Their study motivates testing those limits before using such a schedule. Here the shift raises the modeled site peak by 0.50 MW, from 0.80 to 1.30 MW. A tariff with a billing peak charge could reverse the energy-only savings. Committed purchase volumes could also change the applicable energy cost.
+
+**Exercise.** Reduce the site import limit to 1.10 MW. Find the cheapest feasible schedule and compare its variable procurement cost with the same baseline. Check the process deadline and the meter constraint explicitly.

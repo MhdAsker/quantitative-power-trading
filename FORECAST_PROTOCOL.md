@@ -1,0 +1,53 @@
+# Forecast experiment protocol
+
+The provisional laboratory has one purpose for forecasting. It exercises an operational information contract with small deterministic inputs before an authorized lesson relies on it. The canonical curriculum remains `1.0.0-rc.1`. Its candidate lesson IDs locate future work on [vintages](CURRICULUM.md#p04-c02-l04), [seasonal baselines](CURRICULUM.md#p06-c01-l03), [rolling origins](CURRICULUM.md#p06-c04-l01), [intervals](CURRICULUM.md#p08-c01-l04) and [joint scenario paths](CURRICULUM.md#p08-c02-l03).
+
+## Specify a forecast decision
+
+Record the research question, market, bidding zone, venue, native product, field, target unit, source and rule version. State delivery start and end, forecast origin, lead, decision deadline and trading or operational action. Define the allowed observation and forecast sources, expected time grid, historical availability evidence and revision policy for each feature. Make the scoring reference settlement or observation version explicit. Give the fit, validation and test time bounds, horizon, error aggregation and baseline in the experiment manifest. [Data schema](DATA_SCHEMA.yaml) · [Market rules](MARKET_RULES.md) · [Experiment policy](EXPERIMENT_POLICY.md)
+
+Use elapsed UTC timestamps as keys. Preserve native product and rule versions at market transitions. To specify same local delivery slots, define a separate Europe/Berlin calendar mapping with explicit handling of missing and repeated clock hours. A 168-hour lag is an elapsed duration and can produce a different local-hour mapping across a daylight-saving transition.
+
+## Preserve the point-in-time information set
+
+Use `FeatureRequest` and `select_feature` from [the forecasting module](companion/src/qpt_lab/forecasting.py). Match source, dataset version as pinned by the manifest, zone, market, product, rule version, both delivery boundaries, variable, physical unit, data kind and ensemble member. Pass the decision deadline if separate from issuance. The default admits valid rows only. A late origin or no eligible candidate raises an error and should be recorded as forecast coverage loss. Set a common missing-input policy before comparison. Retrospective retrieval carries its own clock and cannot substantiate historical receipt.
+
+| Input kind | Admission at origin |
+|---|---|
+| Completed observation | Delivery must have ended. Observation, publication and evidenced first availability must all be at or before origin. Both information-clock fields must be populated. |
+| Archived operational forecast | Issue, publication and evidenced first availability must all be at or before origin. Valid time may be after origin. Use the actual model run and ensemble member. |
+| Reanalysis, observed weather for a future target, and synthetic future realized inputs | Outside the operational feature contract. Reanalysis can support a different explicitly retrospective question. |
+| Incomplete or suspect rows | Outside the baseline's eligibility. For permitted imputation, define before fitting how a historical process could reproduce it and retain the original value or missing flag. |
+
+Select the newest clock-eligible issuance for a forecast. Within an issue select by its publication and then availability clock. An equal highest precedence raises ambiguity until revision ordering is evidenced. Check quality after vintage selection so a visible withdrawal or suspect replacement blocks the older value. The validator uses inclusive cutoffs for the synthetic fixtures. A live protocol must specify any strictly-before deadline and resolve timestamp granularity in its source adapter. Known day-ahead or other forward contract results would require a separately sourced product-specific availability policy. The reference selector requires physical completion for every observation. An earlier delivery slot in the same still-uncleared auction therefore cannot supply an observed-price lag. No post-decision revision, actual generation for future delivery, or later weather observation may stand in for an eligible forecast.
+
+`seasonal_persistence` returns the exact eligible prior seasonal slot for each target, with no silent fallback to neighboring slots. `rolling_history_mean` checks every interval of a contiguous lookback at one origin. Construct historical training features using the origin applicable to each example. Build labels separately for the fit clock using `training_labels`. This requires both observation completion and release by fit cutoff. Features and labels therefore have separate eligibility checks.
+
+## Design and keep chronological time splits
+
+`ChronologicalSplit` records three disjoint, ordered delivery windows with inclusive starts and exclusive ends. `rolling_folds` enforces monotone issuance times and keeps the full evaluation horizon in the declared tuning or test window. Delivery begins at origin plus a nonnegative elapsed lead so issuance can precede the first delivery. The expanding option includes all permitted earlier fit windows. The sliding option trims both to an elapsed lookback. Both preserve any excluded periods between windows and allow a delivery embargo. Tuning may use only validation folds. For this reference, the final test fit is frozen at the earlier of the first test issuance and the first holdout delivery boundary. No test labels enter fitting. Any future protocol that retrains a fixed recipe during a holdout must be registered separately, replay new label arrival and leave model selection locked.
+
+Inside each permitted fit window, fit scalers, encoders, imputers and models using only the training subset. Freeze the feature list and candidate search before the tuning exercise. Choose hyperparameters on validation outcomes that were observed, published and received before the first test issuance. Reserve extra time for delayed labels where needed. Record the comparison budget and freeze all choices before test scoring. Keep final holdout predictions and metrics separate from tuning artifacts. The laboratory validates fold membership and training label clocks. Estimator inputs, transforms, the receipt time of labels used for model selection and post-test decisions still require review.
+
+Compare all models, including seasonal persistence and other simple benchmarks, on matched market, delivery, origin, horizon and observed-label version. Record the full grid of requested forecasts, coverage exclusions and final paired rows. Choose aggregation or weighting up front and retain unit, market and season labels. Pairing is the caller's responsibility when passing plain numeric arrays to a score function. [Rolling forecasting origins in Forecasting: Principles and Practice](https://otexts.com/fpp3/tscv.html)
+
+## Score and interpret
+
+Use a nonempty, equal-length sequence of finite paired values for the reference functions. Missing outcomes and forecasts require a recorded common coverage policy. No measure fills or silently drops a pair.
+
+| Function or measure | Definition and units | Conditions and interpretation |
+|---|---|---|
+| MAE | Mean absolute observed-minus-predicted error, in target units | Negative and zero prices are valid outcomes. |
+| RMSE | Square root of mean squared error, in target units | Large errors have more influence than in MAE. |
+| Bias | Mean observed-minus-predicted error, in target units | Positive values indicate underprediction on the paired sample. |
+| Relative MAE | Forecast MAE divided by benchmark MAE on the same pairs, dimensionless | Defined only for a positive benchmark MAE. Smaller is better at that benchmark and time period. |
+| Pinball loss | Positive residual weighted by the quantile level and negative residual magnitude weighted by one minus the level, in target units | Apply to a stated level strictly between zero and one. Smaller is better. |
+| Interval diagnostics | Fraction of observations within inclusive bounds and mean upper-minus-lower width in target units | Bounds must be ordered. Report both width and coverage and compare with the nominal coverage conditional on sample size and regime. |
+
+Percentage errors use actual price as a denominator and are unstable near zero or undefined at zero. Use a matched scale or a price-unit error when negatives and near-zero values matter. MASE, weighted interval score, CRPS, Brier score and economic comparisons remain future implementations. A baseline MAE scaled on the training sample and a relative MAE computed on the held-out pairs use distinct denominators. Paired Diebold–Mariano procedures and moving-block bootstrap require a prospectively selected loss differential, horizon overlap treatment, dependence model or block length, and appropriate power diagnostics. A fixed p-value calculation cannot replace these design choices. Report error, coverage, calibration and feasibility by market, horizon, season and extreme-price regime only where sample and provenance support them. [Lago et al., §5.4.2](https://pure.tudelft.nl/ws/files/90920037/1_s2.0_S0306261921004529_main.pdf#page=12) · [Gneiting and Raftery, §6](https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf#page=13)
+
+## Joint probabilistic inputs
+
+The [probabilistic module](companion/src/qpt_lab/probabilistic.py) records origin, delivery scope, lead in hours and quantile levels separately from predictions. Adjacent crossing levels are diagnostic records rather than silently rearranged numbers. A joint scenario set carries one probability per named path over shared coordinates ordered by delivery start. Validate coordinate uniqueness, finite values, equal path length and a probability sum of one. A grid of marginal quantiles alone leaves the joint law undefined. [DS-603](data/synthetic/probabilistic-fixture.json) uses fixed arrays to show undercoverage, overcoverage, crossing and pairs of scenarios with identical marginal distributions and opposite temporal dependence. Copulas, conformal methods, quantile combination and scenario generation or reduction await their lessons.
+
+A forecast-to-decision evaluation uses the same ex ante opportunity set for all inputs. Keep the forecast and its origin, executable decision, realized quantity, settlement outcome, fees, feasibility and latency distinct. Compare against a simple decision policy and an explicitly labelled perfect-information benchmark when its assumptions justify an upper bound. Market test reports may show different statistical and economic rankings. Decision value requires the applicable rule, action, feasibility and accounting evidence before any empirical or commercial inference.

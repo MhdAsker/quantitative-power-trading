@@ -1,0 +1,12 @@
+---
+title: "<canonical chapter title>"
+chapter-id: Pnn.Cnn
+---
+
+<!-- The title supplies the rendered H1. Use this file as the structural wrapper for a canonical chapter. Keep planning comments out of the reader's view. See MANUSCRIPT_ARCHITECTURE.md. -->
+
+<!-- Opening plan. State the chapter problem, market or system relevance, reader starting point and measurable competencies. Work substantive narrative through an authorized lesson or separate editorial approval for bridge prose. -->
+
+<!-- Assembly placeholder. Insert approved lesson bodies without their metadata, in curriculum order. Keep each canonical H2 anchor. -->
+
+<!-- Closing plan. Identify where the approved lessons synthesize the competency. Assign chapter-level exercises to the applicable lessons. Select further reading for a stated reason. -->

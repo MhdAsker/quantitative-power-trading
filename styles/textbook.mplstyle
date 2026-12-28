@@ -1,0 +1,32 @@
+# Global figure defaults. Apply the semantic colors per plotted quantity.
+figure.figsize: 6.4, 3.7
+figure.dpi: 125
+figure.facecolor: white
+savefig.dpi: 250
+savefig.bbox: tight
+savefig.pad_inches: 0.12
+font.family: DejaVu Sans
+font.size: 10
+mathtext.fontset: dejavusans
+text.color: 27303A
+axes.facecolor: white
+axes.edgecolor: 626C76
+axes.linewidth: 0.7
+axes.labelcolor: 27303A
+axes.labelsize: 10
+axes.titlesize: 11
+axes.spines.top: False
+axes.spines.right: False
+axes.axisbelow: True
+axes.grid: True
+axes.grid.axis: y
+grid.color: DDE3E6
+grid.linewidth: 0.6
+xtick.color: 27303A
+ytick.color: 27303A
+legend.fontsize: 9
+legend.frameon: False
+lines.linewidth: 1.8
+lines.markersize: 5
+pdf.fonttype: 42
+svg.fonttype: none

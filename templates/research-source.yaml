@@ -1,0 +1,9 @@
+{
+  "id": null, "key": null, "type": null, "title": null, "authors": [],
+  "year": null, "venue": null, "doi": null, "url": null, "accessible_version": null,
+  "access": null, "metadata_status": "candidate", "content_status": "metadata_only",
+  "review_status": "pending", "peer_review_status": null, "retrieved_on": null,
+  "verified_on": null, "domains": [], "lesson_ids": [], "locators": [],
+  "limitations": null, "licensing": "unknown", "redistribution": "unknown", "version_history": [],
+  "discovered_by": null, "reviewer": null
+}

@@ -1,0 +1,758 @@
+{
+  "sources": [
+    {
+      "id": "SRC-0201",
+      "key": "lago2021_epf",
+      "type": "peer_reviewed",
+      "title": "Forecasting day-ahead electricity prices: A review of state-of-the-art algorithms, best practices and an open-access benchmark",
+      "authors": [
+        "Lago, Jesus",
+        "Marcjasz, Grzegorz",
+        "De Schutter, Bart",
+        "Weron, Rafał"
+      ],
+      "year": 2021,
+      "venue": "Applied Energy 293, 116983",
+      "doi": "10.1016/j.apenergy.2021.116983",
+      "url": "https://repository.tudelft.nl/file/File_c22296e2-2016-441e-b28c-66ff6afba4de",
+      "accessible_version": "Version of record on TU Delft repository",
+      "access": "open_access",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        5,
+        7,
+        8
+      ],
+      "lesson_ids": [
+        "P04.C03.L04",
+        "P06.C03.L04",
+        "P06.C04.L04",
+        "P07.C01.L03",
+        "P13.C03.L01"
+      ],
+      "locators": [
+        "§3.6 and Table 1 (EPEX-DE dataset and evaluation sample)",
+        "§§4.1–4.3 (features and recalibration)",
+        "§5.5 and §6.2 (testing)",
+        "Tables 2–4 (accuracy and time)"
+      ],
+      "limitations": "Historical hourly markets. Published data do not establish original receipt-time or reuse rights. No modern DE-LU or return inference.",
+      "licensing": "CC BY 4.0 for article; check dataset rights separately",
+      "redistribution": "permitted",
+      "version_history": [
+        "2026-12-01: Initial inspection of Version of record on TU Delft repository."
+      ]
+    },
+    {
+      "id": "SRC-0202",
+      "key": "hyndman_athanasopoulos2021_fpp3",
+      "type": "foundational",
+      "title": "Forecasting: Principles and Practice",
+      "authors": [
+        "Hyndman, Rob J.",
+        "Athanasopoulos, George"
+      ],
+      "year": 2021,
+      "venue": "OTexts, third edition",
+      "doi": null,
+      "url": "https://otexts.com/fpp3/toolbox.html#time-series-cross-validation",
+      "accessible_version": "Online third edition",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "not_applicable",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        5,
+        6,
+        7
+      ],
+      "lesson_ids": [
+        "P06.C01.L03",
+        "P06.C02.L02",
+        "P06.C04.L01",
+        "P06.C04.L02",
+        "P07.C01.L03"
+      ],
+      "locators": [
+        "Ch. 5 §5.10 Time series cross-validation"
+      ],
+      "limitations": "General guidance. Real market folds need observed time, publication and fit eligibility as additional controls.",
+      "licensing": "Website terms; redistribution not assessed",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Online third edition."
+      ]
+    },
+    {
+      "id": "SRC-0203",
+      "key": "gneiting_raftery2007_scoring",
+      "type": "peer_reviewed",
+      "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "authors": [
+        "Gneiting, Tilmann",
+        "Raftery, Adrian E."
+      ],
+      "year": 2007,
+      "venue": "Journal of the American Statistical Association 102(477), 359–378",
+      "doi": "10.1198/016214506000001437",
+      "url": "https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+      "accessible_version": "Journal-format article on author's university site",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        6,
+        11
+      ],
+      "lesson_ids": [
+        "P08.C02.L01",
+        "P08.C02.L02",
+        "P08.C02.L04"
+      ],
+      "locators": [
+        "§2 (definitions of proper and strictly proper)",
+        "§4.2 (CRPS)",
+        "§4.3 (energy score)"
+      ],
+      "limitations": "Paper's score sign convention differs from commonly minimized losses. Proper scores do not establish conditional calibration or commercial value.",
+      "licensing": "ASA copyright notice; redistribution not assessed",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Journal-format article on author's university site."
+      ]
+    },
+    {
+      "id": "SRC-0204",
+      "key": "nowotarski_weron2015_qra",
+      "type": "peer_reviewed",
+      "title": "Computing electricity spot price prediction intervals using quantile regression and forecast averaging",
+      "authors": [
+        "Nowotarski, Jakub",
+        "Weron, Rafał"
+      ],
+      "year": 2015,
+      "venue": "Computational Statistics 30, 791–803",
+      "doi": "10.1007/s00180-014-0523-0",
+      "url": "https://link.springer.com/article/10.1007/s00180-014-0523-0",
+      "accessible_version": "Version of record; first published online 2014",
+      "access": "open_access",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        8,
+        11
+      ],
+      "lesson_ids": [
+        "P08.C01.L03",
+        "P08.C02.L01"
+      ],
+      "locators": [
+        "§3.3 (quantile regression averaging)",
+        "§4 (electricity-price evaluation)"
+      ],
+      "limitations": "Fit on component point forecasts with chronological inputs. Historical PJM application does not establish DE-LU validity or coherent paths.",
+      "licensing": "Publisher open-access article; exact reuse terms not assessed",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Version of record; first published online 2014."
+      ]
+    },
+    {
+      "id": "SRC-0205",
+      "key": "marcjasz2023_ddnn",
+      "type": "peer_reviewed",
+      "title": "Distributional neural networks for electricity price forecasting",
+      "authors": [
+        "Marcjasz, Grzegorz",
+        "Narajewski, Michał",
+        "Weron, Rafał",
+        "Ziel, Florian"
+      ],
+      "year": 2023,
+      "venue": "Energy Economics 125, 106843",
+      "doi": "10.1016/j.eneco.2023.106843",
+      "url": "https://arxiv.org/abs/2207.02832",
+      "accessible_version": "Author working paper and corresponding journal article verified; numerical comparison labelled by version",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        8,
+        10,
+        11,
+        17
+      ],
+      "lesson_ids": [
+        "P07.C04.L01",
+        "P08.C01.L03",
+        "P08.C02.L02",
+        "P08.C03.L04"
+      ],
+      "locators": [
+        "Author paper §2 (distribution parameter output)",
+        " journal article opening study description (rolling German day-ahead evaluation and QRA baseline)"
+      ],
+      "limitations": "Preprint and final results or data protocol may differ. Backtested trading is not realized performance. Marginal predictive distributions do not identify path dependence.",
+      "licensing": "Journal rights reserved; author-copy redistribution not assessed",
+      "redistribution": "restricted",
+      "version_history": [
+        "2026-12-01: Initial inspection of Author working paper and corresponding journal article verified; numerical comparison labelled by version."
+      ]
+    },
+    {
+      "id": "SRC-0206",
+      "key": "narajewski_ziel2020_trajectories",
+      "type": "peer_reviewed",
+      "title": "Ensemble forecasting for intraday electricity prices: Simulating trajectories",
+      "authors": [
+        "Narajewski, Michał",
+        "Ziel, Florian"
+      ],
+      "year": 2020,
+      "venue": "Applied Energy 279, 115801",
+      "doi": "10.1016/j.apenergy.2020.115801",
+      "url": "https://arxiv.org/abs/2005.01365",
+      "accessible_version": "Author preprint linked to published record in University of Duisburg-Essen repository",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        8,
+        11,
+        12,
+        13
+      ],
+      "lesson_ids": [
+        "P07.C04.L03",
+        "P08.C02.L03",
+        "P08.C02.L04"
+      ],
+      "locators": [
+        "Author preprint §3 (transaction data and aggregation)",
+        "§4.6 (probabilistic scoring scheme)",
+        "§5 (results and comparisons)"
+      ],
+      "limitations": "Historical German continuous hourly products and trade-index/trajectory targets differ from auction MCP. Trade data access and fill assumptions are separate.",
+      "licensing": "arXiv public access; redistribution rights unverified",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Author preprint linked to published record in University of Duisburg-Essen repository."
+      ]
+    },
+    {
+      "id": "SRC-0207",
+      "key": "uniejewski2016_shrinkage",
+      "type": "peer_reviewed",
+      "title": "Automated Variable Selection and Shrinkage for Day-Ahead Electricity Price Forecasting",
+      "authors": [
+        "Uniejewski, Bartosz",
+        "Nowotarski, Jakub",
+        "Weron, Rafał"
+      ],
+      "year": 2016,
+      "venue": "Energies 9(8), 621",
+      "doi": "10.3390/en9080621",
+      "url": "https://www.mdpi.com/1996-1073/9/8/621",
+      "accessible_version": "Version of record",
+      "access": "open_access",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        7,
+        8,
+        9
+      ],
+      "lesson_ids": [
+        "P05.C04.L04",
+        "P06.C03.L04",
+        "P07.C01.L04"
+      ],
+      "locators": [
+        "§2 (datasets and 91-day validation)",
+        "§3.4 (regularization methods)",
+        "§4 Table 1 (WMAE)"
+      ],
+      "limitations": "GEFCom, Nord Pool and U.K. samples do not establish current German performance. Access to paper is independent of historical series rights.",
+      "licensing": "CC BY 4.0 for article; data rights separate",
+      "redistribution": "permitted",
+      "version_history": [
+        "2026-12-01: Initial inspection of Version of record."
+      ]
+    },
+    {
+      "id": "SRC-0208",
+      "key": "olivares2023_nbeatsx",
+      "type": "peer_reviewed",
+      "title": "Neural basis expansion analysis with exogenous variables: Forecasting electricity prices with NBEATSx",
+      "authors": [
+        "Olivares, Kin G.",
+        "Challu, Cristian",
+        "Marcjasz, Grzegorz",
+        "Weron, Rafał",
+        "Dubrawski, Artur"
+      ],
+      "year": 2023,
+      "venue": "International Journal of Forecasting 39(2), 884–900",
+      "doi": "10.1016/j.ijforecast.2022.03.001",
+      "url": "https://arxiv.org/abs/2104.05522",
+      "accessible_version": "Author preprint and corresponding published metadata from author's publication list",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        8,
+        10
+      ],
+      "lesson_ids": [
+        "P07.C03.L03",
+        "P07.C04.L01",
+        "P07.C05.L04"
+      ],
+      "locators": [
+        "Author paper Methodology, Fig. 1 (backcast, forecast and exogenous covariates)",
+        " electricity benchmark comparison in abstract"
+      ],
+      "limitations": "Reported gains compared with models in study, under tested historical outcomes. Independently check reproducible split, signal rights and publication clock.",
+      "licensing": "arXiv public access; redistribution rights unverified",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Author preprint and corresponding published metadata from author's publication list."
+      ]
+    },
+    {
+      "id": "SRC-0209",
+      "key": "oreshkin2020_nbeats",
+      "type": "peer_reviewed",
+      "title": "N-BEATS: Neural basis expansion analysis for interpretable time series forecasting",
+      "authors": [
+        "Oreshkin, Boris N.",
+        "Carpov, Dmitri",
+        "Chapados, Nicolas",
+        "Bengio, Yoshua"
+      ],
+      "year": 2020,
+      "venue": "International Conference on Learning Representations",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1905.10437v4",
+      "accessible_version": "Author archive paper marked published at ICLR 2020",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        10
+      ],
+      "lesson_ids": [
+        "P07.C03.L03",
+        "P07.C05.L04"
+      ],
+      "locators": [
+        "§3 (model architecture)",
+        "§4 (benchmark experiments)"
+      ],
+      "limitations": "Original paper covers general univariate benchmarks. Electricity-specific and exogenous-input claims need separate data and NBEATSx evidence.",
+      "licensing": "arXiv public access; redistribution rights unverified",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Author archive paper marked published at ICLR 2020."
+      ]
+    },
+    {
+      "id": "SRC-0210",
+      "key": "breiman2001_random_forests",
+      "type": "peer_reviewed",
+      "title": "Random Forests",
+      "authors": [
+        "Breiman, Leo"
+      ],
+      "year": 2001,
+      "venue": "Machine Learning 45, 5–32",
+      "doi": "10.1023/A:1010933404324",
+      "url": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf",
+      "accessible_version": "Author-hosted text; publisher bibliographic metadata",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        9
+      ],
+      "lesson_ids": [
+        "P07.C02.L02",
+        "P07.C04.L02"
+      ],
+      "locators": [
+        "§1, Definition 1.1 (randomized ensemble)",
+        "§2 (limit of generalization error under stated model)"
+      ],
+      "limitations": "Out-of-bag IID-style error is not a prospective electricity-market or time-blocked test.",
+      "licensing": "Author access copy; redistribution rights unverified",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Author-hosted text; publisher bibliographic metadata."
+      ]
+    },
+    {
+      "id": "SRC-0211",
+      "key": "friedman2001_gradient_boosting",
+      "type": "peer_reviewed",
+      "title": "Greedy function approximation: A gradient boosting machine",
+      "authors": [
+        "Friedman, Jerome H."
+      ],
+      "year": 2001,
+      "venue": "The Annals of Statistics 29(5), 1189–1232",
+      "doi": "10.1214/aos/1013203451",
+      "url": "https://doi.org/10.1214/aos/1013203451",
+      "accessible_version": "Publisher article landing page, abstract and first page",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "abstract_only",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        9
+      ],
+      "lesson_ids": [
+        "P07.C02.L03"
+      ],
+      "locators": [
+        "Publisher abstract (function-space descent overview)"
+      ],
+      "limitations": "Use original full method section before citing loss-specific gradient or algorithm details. No electricity data.",
+      "licensing": "Publisher copyright; permission not assessed",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Publisher article landing page, abstract and first page."
+      ]
+    },
+    {
+      "id": "SRC-0212",
+      "key": "chen_guestrin2016_xgboost",
+      "type": "peer_reviewed",
+      "title": "XGBoost: A Scalable Tree Boosting System",
+      "authors": [
+        "Chen, Tianqi",
+        "Guestrin, Carlos"
+      ],
+      "year": 2016,
+      "venue": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+      "doi": "10.1145/2939672.2939785",
+      "url": "https://arxiv.org/abs/1603.02754v3",
+      "accessible_version": "Author arXiv v3; corresponding ACM paper",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        9
+      ],
+      "lesson_ids": [
+        "P07.C02.L03",
+        "P07.C04.L01"
+      ],
+      "locators": [
+        "§2.1 (regularized objective)",
+        "§2.2 (gradient tree boosting)"
+      ],
+      "limitations": "Version-specific library behavior needs official software docs; historical general benchmarks do not prove electricity performance.",
+      "licensing": "arXiv public access; redistribution rights unverified",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Author arXiv v3; corresponding ACM paper."
+      ]
+    },
+    {
+      "id": "SRC-0213",
+      "key": "gibbs_candes2021_adaptive_conformal",
+      "type": "peer_reviewed",
+      "title": "Adaptive Conformal Inference Under Distribution Shift",
+      "authors": [
+        "Gibbs, Isaac",
+        "Candès, Emmanuel J."
+      ],
+      "year": 2021,
+      "venue": "Advances in Neural Information Processing Systems 34",
+      "doi": null,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/0d441de75945e5acbc865406fc9a2559-Paper.pdf",
+      "accessible_version": "Proceedings article PDF",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        6,
+        11
+      ],
+      "lesson_ids": [
+        "P08.C01.L04",
+        "P08.C02.L01"
+      ],
+      "locators": [
+        "§2.2 (adaptive update)",
+        "Proposition 4.1 (long-run average error)"
+      ],
+      "limitations": "Long-run average coverage is not per-time conditional coverage. Adaptation and data-shift setting must be stated when using the result.",
+      "licensing": "Proceedings copyright; reuse not assessed",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Proceedings article PDF."
+      ]
+    },
+    {
+      "id": "SRC-0214",
+      "key": "boyd_vandenberghe2004_convex",
+      "type": "foundational",
+      "title": "Convex Optimization",
+      "authors": [
+        "Boyd, Stephen",
+        "Vandenberghe, Lieven"
+      ],
+      "year": 2004,
+      "venue": "Cambridge University Press",
+      "doi": "10.1017/CBO9780511804441",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "accessible_version": "Authors' book website and Cambridge publisher descriptions; consult specific book pages for formal proofs",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "metadata_only",
+      "review_status": "pending",
+      "peer_review_status": "not_applicable",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        6,
+        14
+      ],
+      "lesson_ids": [
+        "P05.C01.L04",
+        "P10.C01.L03",
+        "P10.C01.L04"
+      ],
+      "locators": [
+        "Cambridge overview and Stanford book landing page",
+        " formal sections pending"
+      ],
+      "limitations": "Published monograph; the landing page does not verify exact theorem conditions or locator.",
+      "licensing": "Copyrighted book; download access does not imply redistribution",
+      "redistribution": "restricted",
+      "version_history": [
+        "2026-12-01: Initial inspection of Authors' book website and Cambridge publisher descriptions; consult specific book pages for formal proofs."
+      ]
+    },
+    {
+      "id": "SRC-0215",
+      "key": "rockafellar_uryasev2002_cvar",
+      "type": "peer_reviewed",
+      "title": "Conditional value-at-risk for general loss distributions",
+      "authors": [
+        "Rockafellar, R. Tyrrell",
+        "Uryasev, Stanislav"
+      ],
+      "year": 2002,
+      "venue": "Journal of Banking & Finance 26(7), 1443–1471",
+      "doi": "10.1016/S0378-4266(02)00271-6",
+      "url": "https://sites.math.washington.edu/~rtr/papers/rtr187-CVaR2.pdf",
+      "accessible_version": "Author working version 2001 corresponding to 2002 article",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        14,
+        17
+      ],
+      "lesson_ids": [
+        "P09.C02.L02",
+        "P10.C03.L04",
+        "P11.C03.L04"
+      ],
+      "locators": [
+        "Author version definitions and general-distribution CVaR calculation (atom at VaR)",
+        " optimization formulation"
+      ],
+      "limitations": "Convention on losses and tail probability must match. Scenario sample needs separately justified weights and joint tails.",
+      "licensing": "Author copy; redistribution rights unverified",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Author working version 2001 corresponding to 2002 article."
+      ]
+    },
+    {
+      "id": "SRC-0216",
+      "key": "elmachtoub_grigas2022_spo",
+      "type": "peer_reviewed",
+      "title": "Smart “Predict, then Optimize”",
+      "authors": [
+        "Elmachtoub, Adam N.",
+        "Grigas, Paul"
+      ],
+      "year": 2022,
+      "venue": "Management Science 68(1), 9–26",
+      "doi": "10.1287/mnsc.2020.3922",
+      "url": "https://par.nsf.gov/servlets/purl/10339524",
+      "accessible_version": "Accepted author manuscript in NSF archive, first published online 2021",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        14,
+        17
+      ],
+      "lesson_ids": [
+        "P08.C03.L04",
+        "P10.C04.L02"
+      ],
+      "locators": [
+        "§2 (induced decision loss and feasible set)",
+        "§3 (surrogate formulation)"
+      ],
+      "limitations": "Abstract model with specified feasible region and objective. Electricity-market performance and commercial value require independent study.",
+      "licensing": "Author manuscript notice restricts to personal use",
+      "redistribution": "restricted",
+      "version_history": [
+        "2026-12-01: Initial inspection of Accepted author manuscript in NSF archive, first published online 2021."
+      ]
+    },
+    {
+      "id": "SRC-0217",
+      "key": "sculley2015_hidden_debt",
+      "type": "peer_reviewed",
+      "title": "Hidden Technical Debt in Machine Learning Systems",
+      "authors": [
+        "Sculley, D.",
+        "Holt, Gary",
+        "Golovin, Daniel",
+        "Davydov, Eugene",
+        "Phillips, Todd",
+        "Ebner, Dietmar",
+        "Chaudhary, Vinay",
+        "Young, Michael",
+        "Crespo, Jean-François",
+        "Dennison, Dan"
+      ],
+      "year": 2015,
+      "venue": "Advances in Neural Information Processing Systems 28",
+      "doi": null,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf",
+      "accessible_version": "Proceedings PDF",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        18
+      ],
+      "lesson_ids": [
+        "P13.C01.L01",
+        "P13.C01.L04",
+        "P13.C02.L04"
+      ],
+      "locators": [
+        "§3 (data dependencies)",
+        "§4 (feedback loops)"
+      ],
+      "limitations": "Qualitative systems account, not measured evidence for trading forecast, order execution or economic performance.",
+      "licensing": "Proceedings copyright; reuse not assessed",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Proceedings PDF."
+      ]
+    },
+    {
+      "id": "SRC-0218",
+      "key": "pandas_merge_asof",
+      "type": "software",
+      "title": "pandas.merge_asof",
+      "authors": [
+        "pandas development team"
+      ],
+      "year": null,
+      "venue": "pandas API reference",
+      "doi": null,
+      "url": "https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html",
+      "accessible_version": "Live API reference, verify against installed version before snippet release",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "not_applicable",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        5,
+        18
+      ],
+      "lesson_ids": [
+        "P04.C02.L04",
+        "P04.C03.L04"
+      ],
+      "locators": [
+        "Parameters direction and allow_exact_matches",
+        " examples"
+      ],
+      "limitations": "A backward join implements comparison by specified sorted key. It cannot certify provenance or late revisions unless eligible availability time is in the key.",
+      "licensing": "Public documentation; code/demo reuse terms not assessed",
+      "redistribution": "unknown",
+      "version_history": [
+        "2026-12-01: Initial inspection of Live API reference, verify against installed version before snippet release."
+      ]
+    }
+  ]
+}

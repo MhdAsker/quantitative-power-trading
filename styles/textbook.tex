@@ -1,0 +1,17 @@
+% Shared KOMA-Script styling for the manuscript and calibration book.
+\usepackage{fvextra}
+\fvset{breaklines=true, breakanywhere=true, fontsize=\small}
+% A teaching listing stays before its interpretation in the reading order.
+\newcommand{\qptsourceorderedlisting}[1][H]{\qptoriginalcodelisting[#1]}
+\AtBeginDocument{%
+  \ifdefined\codelisting
+    \let\qptoriginalcodelisting\codelisting
+    \let\codelisting\qptsourceorderedlisting
+  \fi
+}
+\setkomafont{disposition}{\normalfont\sffamily\bfseries}
+\setkomafont{caption}{\small\sffamily}
+\setkomafont{captionlabel}{\small\sffamily\bfseries}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000

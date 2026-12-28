@@ -1,0 +1,33 @@
+---
+title: "<canonical lesson title>"
+lesson-id: Pnn.Cnn.Lnn
+chapter-id: Pnn.Cnn
+lesson-anchor: sec-pnn-cnn-lnn
+# data-basis: illustrative
+---
+
+## <canonical lesson title> {#sec-pnn-cnn-lnn}
+
+<!-- Open with the concrete problem. Identify the observable objectives and assumed lesson IDs. Use @sec- references in prose when the prerequisite target is in the assembled publication. -->
+
+### <reasoning-focused subsection>
+
+<!-- Develop intuition, conditions, the theory and any formal derivation. Introduce symbols before or adjacent to the first display. A referenced equation uses a stable label. -->
+
+$$
+\text{Replace this display with the explained mathematical relation.}
+$$ {#eq-pnn-cnn-lnn-relation}
+
+::: {.callout-note #exm-pnn-cnn-lnn-calculation title="Worked example"}
+
+<!-- Label the data basis. Give inputs, units, the steps, the checked result and its scope. Include a companion link and a @lst- reference if there is executable code. -->
+:::
+
+<!-- Integrate verified sources where the argument needs them. Interpret the result for a specific choice and state an applicable limitation. -->
+
+::: {.callout-tip #exr-pnn-cnn-lnn-check title="Exercise"}
+
+<!-- Ask for an observable calculation, argument or decision. Keep the worked solution in the lesson's editorial record. -->
+:::
+
+<!-- Combine or omit elements when the authorized plan warrants it. End at the next dependency or with a diagnostic. Replace every placeholder before review. -->

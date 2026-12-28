@@ -1,0 +1,17 @@
+{
+  "id": null,
+  "lesson_or_calibration_id": null,
+  "purpose": null,
+  "figure_type": null,
+  "claim_scope": null,
+  "data_basis": null,
+  "files": {"html": null, "pdf": null},
+  "generation": {"source_or_script": null, "command": null, "versions": []},
+  "provenance": {"dataset_version": null, "market_period": null, "citation_keys": [], "rights": null},
+  "assumptions": [],
+  "axes_units_and_encodings": [],
+  "caption": null,
+  "alt_text": null,
+  "long_description": null,
+  "checks": {"html": false, "pdf": false, "grayscale": false}
+}

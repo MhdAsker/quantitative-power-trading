@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "lesson_id": "P01.C01.L01",
+  "curriculum_version": "1.0.0-rc.1",
+  "curriculum_edition": "phase-03-candidate",
+  "curriculum_sha256": "99060625be6f551cb8d7f4c859cb67294e1c0c2bd5ad605fb40dd6bcc6010061",
+  "planner_id": "codex-editor",
+  "research_scope": {
+    "status": "authorized",
+    "authorized_by": "codex-editor",
+    "authorized_on": "2026-12-11"
+  },
+  "approval": {
+    "status": "approved",
+    "approved_by": "codex-editor",
+    "approved_on": "2026-12-11",
+    "research_packet_sha256": "949e4b4c4c51180b10aaff8e5cffa50c3a73acefcceae1a9515ab86d213bc6a2"
+  },
+  "scope": {
+    "motivating_problem": "Determine whether a quarter-hour mean of 4 MW and a half-hour metered quantity of 500 kWh can describe the same delivery.",
+    "objectives_and_exit_checks": [
+      {
+        "objective": "Convert quarter-hour average power into interval energy and reconcile meter units",
+        "check": "Compute 1 MWh in the first quarter and compare expressed energy units."
+      },
+      {
+        "objective": "Diagnose the misconception “power and energy are interchangeable” in the worked example.",
+        "check": "Distinguish rate, elapsed time and energy and explain why an interval mean does not reveal the peak."
+      }
+    ],
+    "prerequisites_to_refresh": [],
+    "approved_prerequisite_handoffs": [],
+    "concepts_to_introduce": [
+      "MW",
+      "MWh",
+      "kW",
+      "kWh",
+      "interval mean"
+    ],
+    "concepts_to_defer": [],
+    "subsection_sequence": [
+      "Read the record",
+      "Convert a rate to an amount",
+      "Reconcile a half-hour update",
+      "Compare the units on an operational record",
+      "Check understanding"
+    ],
+    "intuition_and_theory": [
+      "Rate versus accumulated amount at one connection.",
+      "Interval mean defined through net energy and elapsed time."
+    ],
+    "assumptions_and_limits": [
+      "One asset, one measurement point, nonnegative injection in the illustration, explicit disjoint half-open elapsed intervals.",
+      "Subinterval means do not establish an instantaneous value, ramp or pointwise feasibility."
+    ],
+    "decision_and_applications": [
+      "Recognize wrong meter scope versus a genuine mismatch before comparing market volumes.",
+      "Use German regulator reporting and one European operator engineering document; omit product rules, BESS dispatch and industrial scheduling."
+    ],
+    "transition_to_subsequent_lesson": "Leave meter location, losses and boundary reconciliation to the next eligible lesson."
+  },
+  "worked_example": {
+    "input_values_units_and_time_basis": [
+      "4 MW for 15 minutes; 500 kWh over 30 minutes as a separate record.",
+      "Initial half-hour assumption 4 MW; revised quarter-hour means 4 and 2 MW."
+    ],
+    "expected_intermediate_checks": [
+      "15 min = 0.25 h; 500 kWh = 0.5 MWh; first quarter = 1 MWh; separate half-hour record implies 1 MW.",
+      "Initial expected 2 MWh; revised 1 + 0.5 = 1.5 MWh and 3 MW half-hour mean.",
+      "Independent check: half-hour 500 kWh can coexist with first-quarter injection 1 MWh if second-quarter net withdrawal is 0.5 MWh."
+    ],
+    "interpretation_and_limitation": "The revised total owes 0.5 MWh to the second quarter. Any comparison needs matching scope, time and sign."
+  },
+  "mathematics": {
+    "symbols_and_units": [
+      "P_{a,t} MW (mean)",
+      "E_{a,t} MWh",
+      "\\Delta t_t h"
+    ],
+    "definitions_equations_and_derivations": [
+      "E = average power in MW × elapsed time in h; sum interval energies in MWh.",
+      "Cancel minutes in T min × (1 h / 60 min), multiply the result by interval-average MW, and sum energies."
+    ],
+    "derivation_depth_and_reason": "Arithmetic dimensional cancellation and finite sums; no calculus required.",
+    "boundary_case": "Zero average implies zero net interval energy; unequal durations need duration-weighted averages."
+  },
+  "code": {
+    "mode": "snippet",
+    "snippet_task_or_omission_reason": "Vectorized conversion and kWh check with the exact displayed NumPy cell",
+    "companion_path": "companion/src/qpt_lab/quantities.py",
+    "test_and_fixture": "Offline synthetic two-quarter values in the cell; compare to the validated reference implementation."
+  },
+  "figures": [
+    {
+      "intent": "Show two duration-labeled quarter-hour means, their corresponding areas and the original assumption.",
+      "basis": "Synthetic"
+    }
+  ],
+  "evidence": {
+    "research_questions": [
+      "Which conditions make this comparison meaningful? Compare 4 MW for 15 min with 500 kWh over 30 min.",
+      "Identify findings, governing clauses or data definitions for MW, MWh, kW, kWh, interval mean, electricity as a physical commodity. Verify this boundary: averages hide within-interval ramps."
+    ],
+    "required_source_categories": [
+      "operator engineering documentation or established power-systems textbook"
+    ],
+    "market_rule_ids_and_effective_dates": [],
+    "dataset_licence_and_vintage": "Original illustrative numbers. No market dataset downloaded or reused.",
+    "unresolved_gaps": []
+  },
+  "routing_tags": [
+    "mathematics",
+    "executable_code",
+    "external_claims"
+  ],
+  "assessment": {
+    "exercises_and_expected_competencies": [
+      {
+        "type": "mathematical",
+        "task": "Convert three intervals of unequal length to hours. Compute total MWh and explain why adding their average MW readings gives a different quantity."
+      },
+      {
+        "type": "conceptual",
+        "task": "Correct the statement “power and energy are interchangeable” using the lesson's evidence or calculation."
+      },
+      {
+        "type": "computational",
+        "task": "Add a boundary-case assertion to this demonstration. vectorize MW × hours and check kWh conversions."
+      }
+    ],
+    "applicable_review_roles": [
+      "citation_evidence",
+      "computational",
+      "domain",
+      "editorial",
+      "mathematics_statistics",
+      "pedagogy_continuity",
+      "publication"
+    ],
+    "estimated_words": [
+      1300,
+      2200
+    ]
+  }
+}

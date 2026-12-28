@@ -1,0 +1,4 @@
+interface:
+  display_name: "Source Research"
+  short_description: "Build a verified evidence packet"
+  default_prompt: "Use $source-research to research the authorized section."

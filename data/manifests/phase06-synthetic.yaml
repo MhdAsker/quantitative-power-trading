@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "data_basis": "synthetic",
+  "datasets": [
+    {
+      "id": "DS-601",
+      "version": "0.2.0",
+      "path": "data/synthetic/phase06-price-fixture.csv",
+      "sha256": "7ad6d8d9f8ca348885be8ad88613a9e21c2d99729a1efabd0fd4bd70ffee2a86",
+      "source": "CASE_STUDY_CONFIG.yaml#price_forecasting",
+      "generation": "uv run --locked python scripts/generate_lab_fixtures.py --write",
+      "native_product": "synthetic-hourly",
+      "timezone": "UTC",
+      "rows": 7,
+      "quality_checks": [
+        "canonical schema",
+        "exact native lag",
+        "late revision ineligible at the decision origin"
+      ],
+      "recorded_on": "2026-12-10"
+    },
+    {
+      "id": "DS-602",
+      "version": "0.2.0",
+      "path": "CASE_STUDY_CONFIG.yaml",
+      "sha256": "d48a68c6888108421ab325883b22479a66a10a69c980054f55013a5dde272a57",
+      "source": "Central provisional case parameter file",
+      "generation": "Authored constant assumptions for hand-checkable numerical fixtures",
+      "quality_checks": [
+        "capacity and physical feasibility",
+        "matched service and cash calculations"
+      ],
+      "recorded_on": "2026-12-07"
+    },
+    {
+      "id": "DS-603",
+      "version": "1",
+      "path": "data/synthetic/probabilistic-fixture.json",
+      "sha256": "dc79c086bc617ae1c079f1be6b2ca8b73945aba557da646b744b6331bb2ac3e2",
+      "source": "Authored diagnostic arrays",
+      "generation": "Hand-constructed arrays with controlled dependence and coverage",
+      "units": "EUR/MWh",
+      "quality_checks": [
+        "interval width and empirical coverage",
+        "crossing",
+        "scenario probability and time grid coherence"
+      ],
+      "recorded_on": "2026-12-07"
+    }
+  ],
+  "rights": "Repository-authored illustrative inputs. Public licensing follows the author’s pending project licence decision."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Final Editing"
+  short_description: "Edit an approved section for release"
+  default_prompt: "Use $final-editing to polish the authorized section after reviews."

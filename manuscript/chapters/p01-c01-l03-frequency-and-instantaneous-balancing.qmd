@@ -1,0 +1,58 @@
+---
+title: "Frequency and instantaneous balancing"
+lesson-id: P01.C01.L03
+chapter-id: P01.C01
+lesson-anchor: sec-p01-c01-l03
+data-basis: illustrative
+---
+
+## Frequency and instantaneous balancing {#sec-p01-c01-l03}
+
+A delivery schedule can assign the same total energy to generation and consumption over an hour. Suppose much of that generation arrives late while a load begins drawing power early. The hour can still close with equal totals, even though the grid has to serve the load at the moment it switches on. The meter reconciliation in @sec-p01-c01-l02 locates the transfers and allocates their energy over a window. This lesson resolves those transfers in time. You will determine the initial direction of a frequency excursion and explain how a zero signed energy total can conceal earlier power deficits and surpluses.
+
+### A common frequency connects the system response
+
+Grid frequency is the number of cycles per second of the alternating electrical waveform. A waveform at 50 hertz, or 50 Hz, completes 50 cycles each second. In the Continental Europe synchronous area, to which Germany belongs, 50 Hz is the nominal frequency. A **synchronous area** is a set of electrically interconnected networks operating in synchronism. Its connected machines and networks participate in the common frequency behavior. Two separate systems with the same nominal frequency need an electrical relationship to belong to the same synchronous area [@entsoe_deterministic_frequency_2019, synchronous-area FAQ and frequency setpoint discussion; @bnetza_smard_generation_consumption, system-frequency discussion].
+
+Think of a conventional synchronous generator whose turbine drives a rotating shaft. Before a disturbance, its driving power sustains the electrical power drawn from it and its losses. If the electric system suddenly demands more power than the driving sources are providing, part of the requirement can come briefly from energy already stored in synchronous rotating machinery. The machines give up kinetic energy and slow. When driving power exceeds the electrical requirement, the rotating masses can absorb energy and speed up. This physical mechanism explains the initial direction of the frequency change in a coherent area. Its rate and extent depend on how much rotating energy is coupled to the system and what generation, load and controls do after the disturbance [@entsoe_operational_security_supporting_2013, §§3.7–3.7.1].
+
+The distinction between initial power and subsequent response matters. Rotating equipment helps bridge a sudden difference. Serving a persistent deficit requires a lasting increase in supply, a decrease in demand or a suitable change in exchange. Continuous balancing reduces these mismatches as conditions change, on the time scale of the physical system [@bnetza_smard_generation_consumption, system-frequency discussion; @entsoe_operational_security_supporting_2013, §5.2]. A settlement account uses quantities assigned to a specified interval.
+
+### Compute the signed driving mismatch
+
+Consider a small, initially balanced synchronous area as an illustrative model. Hold net exchange with the surrounding system fixed at zero. Let $P_{\mathrm{supply}}$ be the driving supply in MW, excluding the temporary release or absorption of stored rotor energy and measured just before corrective adjustments take effect. Let $P_{\mathrm{requirement}}$ be effective demand in MW, including the network loss at that instant. Both are positive magnitudes. Subtract the requirement from the supply to obtain the signed driving mismatch $\Delta P$:
+
+$$
+\Delta P=P_{\mathrm{supply}}-P_{\mathrm{requirement}} .
+$$ {#eq-p01-c01-l03-mismatch}
+
+In @eq-p01-c01-l03-mismatch, a positive residual gives the direction of a surplus and a negative residual gives the direction of a shortage. Losses enter once in the effective requirement. The supply term excludes the immediate draw on stored rotational energy because that draw is a response to the difference the example is meant to explain. Measured electrical transfer after the disturbance can already include that response. Subtracting metered grid flows without identifying what those meters include would answer a different question about the selected boundary.
+
+Suppose the area initially serves an effective requirement of 100 MW with 100 MW of driving supply. Compare the following two illustrative changes, each starting from that initial state. For the first instant, hold the effective requirement fixed.
+
+| Supply change | Supply (MW) | Mismatch (MW) | Initial tendency |
+|---|---:|---:|---|
+| Increase | 108 | +8 | Upward |
+| Decrease | 88 | −12 | Downward |
+
+The surplus in the first case is $108-100=+8$ MW. An 8 MW increase in effective requirement or an equivalent reduction in supply would close it under the toy assumptions. In the second case, $88-100=-12$ MW. If supply and demand were the only available adjustments, a combination of increased supply and reduced demand totaling 12 MW would close the initial difference. These values describe what must be offset inside the toy boundary. In an interconnected system, the corrective actions can be distributed across the modeled synchronous area.
+
+A positive mismatch gives an upward push. It does not show how far frequency will move, where it will reach a maximum or whether its value is already above 50 Hz. An upward movement can start while frequency is recovering from below nominal. Similarly, a falling frequency can pass through several values while control actions are taking effect. Keep the **direction of change** distinct from the **level** in Hz, and judge the initial effect at the state specified in the example.
+
+### A signed energy total can conceal both mismatches
+
+Take a separate illustrative accounting exercise in which measured average injection exceeds scheduled injection by 8 MW for three minutes, then falls short by 12 MW for two minutes. This scheduled-to-measured residual belongs to a volume account, with rotating-machine behavior outside the example. Multiply each residual by its elapsed time in hours, using the conversion in @sec-p01-c01-l01. The first signed area is $8(3/60)=+0.40$ MWh. The second is $-12(2/60)=-0.40$ MWh. Their sum is zero.
+
+![Illustrative signed areas for two consecutive power residuals. Their magnitudes agree.](../figures/p01-c01-l03-signed-mismatch.svg){#fig-p01-c01-l03-signed-mismatch fig-alt="An 8 MW residual above zero spans the first three minutes and contributes plus 0.4 MWh. A minus 12 MW residual spans the last two minutes and contributes minus 0.4 MWh."}
+
+In @fig-p01-c01-l03-signed-mismatch, each width represents elapsed time. The later rectangle has a smaller width and a larger absolute height. Its energy cancels the earlier energy only when the two signed amounts are aggregated. The system responds to the actual supply and demand at each moment. An opposite deviation later in the account cannot change the earlier physical conditions. Finding the frequency at the end of the five minutes would require information about the rest of the system and its response.
+
+The same reasoning applies to scheduled volumes. Matching generation and consumption schedules in MWh over a period constrains the sum for that period. It leaves latitude in the actual times at which energy enters and leaves the grid. The fact that the signed differences cancel over the accounting period does not imply that the two time paths matched. Each participant's commercial account also has its own measurement boundary and assigned position. A frequency reading cannot say how much a specific participant owes or which account caused a departure. That comparison requires the applicable commercial quantities and period on a common basis.
+
+### Exercises
+
+1. Keep driving supply at 100 MW and increase effective requirement to 106 MW. Compute the mismatch, explain the initial frequency tendency, and give one supply adjustment that closes the toy account.
+2. Prescribe +9 MW for two minutes and −6 MW for three minutes. Find each signed energy and their sum. Explain how your result bears on instantaneous balancing and what it leaves unknown about settlement.
+3. Two points are in the same synchronous area. Explain what an excursion observed at one point reveals about the physical system and which additional records you would need to identify the deviation of a particular participant.
+
+Those exercises hold the accounting window fixed and vary what happens inside it. The next comparison uses full delivery profiles to see how equal total energy can imply different peak power requirements.

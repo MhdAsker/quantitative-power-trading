@@ -1,0 +1,63 @@
+---
+title: "Battery arbitrage after conversion losses"
+calibration-id: cal-bess
+data-basis: illustrative
+jupyter: python3
+---
+
+*Provisional editorial calibration sample.*
+
+A low purchase price and a high sale price create a candidate battery trade. The battery charges at the grid connection when the purchased electricity is delivered. With conversion losses and equal opening and closing energy, it returns less energy than it consumes over the two intervals. Whether the trade pays depends on the prices of those two quantities.
+
+## Follow stored energy through both intervals {#sec-cal-bess-balance}
+
+Let $t$ index delivery intervals of duration $\Delta t_t$ hours, and let $e_t$ be stored energy in MWh at the start of interval $t$. For this single battery the asset index is omitted. Charging and discharging powers $P_t^{\mathrm{ch}}$ and $P_t^{\mathrm{dis}}$ are nonnegative averages on the grid side, in MW. The efficiency fractions $\eta^{\mathrm{ch}}$ and $\eta^{\mathrm{dis}}$ describe, respectively, the share of grid-side input retained and the share of withdrawn stored energy delivered to the grid. Under constant efficiencies and with auxiliary losses omitted, the balance is
+
+$$
+e_{t+1}=e_t+\left(\eta^{\mathrm{ch}}P_t^{\mathrm{ch}}
+                 -\frac{P_t^{\mathrm{dis}}}{\eta^{\mathrm{dis}}}\right)\Delta t_t .
+$$ {#eq-cal-bess-energy}
+
+The discharge term in @eq-cal-bess-energy divides by efficiency because the grid receives only a fraction of what leaves storage. Each scheduled interval satisfies $0\le P_t^{\mathrm{ch}},P_t^{\mathrm{dis}}\le1$ MW, with at most one action positive. Stored energy satisfies $0\le e_t\le2$ MWh at all boundaries. Within each one-hour interval the example holds power constant, so a feasible pair of boundary states gives a feasible trajectory for this balance.
+
+## Compare the trade with holding the opening state
+
+::: {.callout-note title="Worked example · Illustrative battery and prices"}
+Set $e_0=e_2=0.50$ MWh, so holding and trading leave the same stored energy after two hours. This keeps a net drawdown of opening inventory out of the comparison. Both efficiencies are $0.95$. At scheduling, assume the purchase at 40 EUR/MWh and the sale at 80 EUR/MWh can both be fixed in full for their respective delivery intervals. Charge at 1 MW in the first hour. The extra stored energy is $0.95\times1\times1=0.95$ MWh, so $e_1=1.45$ MWh. In the second hour, deliver $0.95\times0.95=0.9025$ MWh to the grid, using 0.9025 MW for one hour. This returns the battery to 0.50 MWh while respecting both limits.
+
+The purchase costs $40\times1.0=40.00$ EUR. The sale brings $80\times0.9025=72.20$ EUR. Gross energy cash flow is 32.20 EUR, compared with zero for holding. Both schedules meet the same terminal requirement.
+:::
+
+The cost and sale computation in @lst-cal-bess-balance applies the grid-side prices to grid-side energy. The capacity and endpoint assertions reproduce the checks in @sec-cal-bess-balance.
+
+```{python}
+#| label: lst-cal-bess-balance
+#| lst-cap: "Verify a two-interval battery schedule and its grid-side cash flow."
+from math import isclose
+
+duration_hours = 1.0
+initial_energy_mwh = 0.50
+usable_capacity_mwh = 2.0
+power_limit_mw = 1.0
+charge_efficiency_fraction = discharge_efficiency_fraction = 0.95
+buy_price_eur_per_mwh, sell_price_eur_per_mwh = 40, 80
+charge_power_mw = power_limit_mw
+
+bought_energy_mwh = charge_power_mw * duration_hours
+stored_increment_mwh = charge_efficiency_fraction * bought_energy_mwh
+charged_energy_mwh = initial_energy_mwh + stored_increment_mwh
+sold_energy_mwh = discharge_efficiency_fraction * stored_increment_mwh
+discharge_power_mw = sold_energy_mwh / duration_hours
+final_energy_mwh = charged_energy_mwh - sold_energy_mwh / discharge_efficiency_fraction
+
+assert 0 <= discharge_power_mw <= power_limit_mw
+assert 0 <= initial_energy_mwh <= charged_energy_mwh <= usable_capacity_mwh
+assert isclose(final_energy_mwh, initial_energy_mwh, rel_tol=0.0, abs_tol=1e-12)
+gross_cash_eur = sell_price_eur_per_mwh * sold_energy_mwh - buy_price_eur_per_mwh * bought_energy_mwh
+print(f"Stored energy (MWh): {initial_energy_mwh:.2f}, {charged_energy_mwh:.2f}, {final_energy_mwh:.2f}")
+print(f"Gross energy cash flow: {gross_cash_eur:.2f} EUR")
+```
+
+For these positive prices, gross break-even before other costs occurs at $40/(0.95\times0.95)\approx44.32$ EUR/MWh for the sale. A scheduler facing uncertain prices must distinguish a spread that can be secured before delivery from one visible only in hindsight. @sioshansi2009_storage_pjm [§§2–3] compare historical storage simulations using different price information. The two-hour exercise uses stipulated execution prices and omits degradation, fees, prior commitments and fill risk. Its result is gross energy cash flow for that assumed schedule.
+
+**Exercise.** With the same schedule and opening state, find the minimum sale price if the two legs incur a combined fixed charge of 3 EUR. State why changing the terminal requirement would change the comparison with holding.

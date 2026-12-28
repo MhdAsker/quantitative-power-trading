@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 264" role="img" aria-labelledby="title description">
+  <title id="title">Equal energy with different quarter-hour peaks</title>
+  <desc id="description">Four quarter-hours in each of two demand profiles total four megawatt-hours. Profile A alternates 2, 6, 2 and 6 megawatts. Profile B is 4 megawatts in every quarter.</desc>
+  <rect x="1" y="1" width="638" height="262" rx="8" fill="#fff" stroke="#d7dfe3"/>
+  <g fill="none" stroke="#d7dfe3">
+    <path d="M75 66 H295 M356 66 H576 M75 112 H295 M356 112 H576 M75 158 H295 M356 158 H576"/>
+  </g>
+  <g fill="#cfe8e3" stroke="#0e605e" stroke-width="2">
+    <rect x="75" y="158" width="55" height="46"/>
+    <rect x="130" y="66" width="55" height="138"/>
+    <rect x="185" y="158" width="55" height="46"/>
+    <rect x="240" y="66" width="55" height="138"/>
+  </g>
+  <g fill="#e1e9f2" stroke="#193a5a" stroke-width="2">
+    <rect x="356" y="112" width="55" height="92"/>
+    <rect x="411" y="112" width="55" height="92"/>
+    <rect x="466" y="112" width="55" height="92"/>
+    <rect x="521" y="112" width="55" height="92"/>
+  </g>
+  <path d="M75 56 V204 H295 M356 56 V204 H576" fill="none" stroke="#52616c" stroke-width="1.5"/>
+  <g fill="#202c33" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+    <text x="185" y="31">Profile A · peak 6 MW</text>
+    <text x="466" y="31">Profile B · peak 4 MW</text>
+    <text x="44" y="73">6</text><text x="44" y="119">4</text>
+    <text x="44" y="165">2</text><text x="44" y="210">0</text>
+    <text x="44" y="47">MW</text>
+    <text x="102.5" y="227">1</text><text x="157.5" y="227">2</text>
+    <text x="212.5" y="227">3</text><text x="267.5" y="227">4</text>
+    <text x="383.5" y="227">1</text><text x="438.5" y="227">2</text>
+    <text x="493.5" y="227">3</text><text x="548.5" y="227">4</text>
+    <text x="185" y="250">Quarter-hour</text><text x="466" y="250">Quarter-hour</text>
+  </g>
+</svg>

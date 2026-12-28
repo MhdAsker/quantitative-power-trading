@@ -1,0 +1,64 @@
+---
+title: "The cost of one additional megawatt-hour"
+calibration-id: cal-market
+data-basis: illustrative
+---
+
+*Provisional editorial calibration sample.*
+
+A gas-fired plant that is already running can often deliver a little more electricity by burning more fuel. The relevant comparison for that decision is between the value of the additional electricity and the extra cost of producing it. The plant's construction cost is unchanged by the decision. Fuel use, carbon obligations and some operating expenses change with output.
+
+## From fuel input to electrical output
+
+::: {.callout-note title="Definition"}
+The **short-run marginal generation cost** is the additional operating cost per unit of additional electrical energy, at a stated operating point and over a stated decision horizon.
+:::
+
+Consider a combined-cycle gas turbine operating within its feasible range. Let $g$ identify the unit, and let $\eta_g$ denote its incremental electrical efficiency, measured in MWh of electrical output per MWh of fuel input. Delivering one additional electrical MWh then requires $1/\eta_g$ MWh of fuel. Let $p^{\mathrm{fuel}}$ denote the fuel price in EUR per MWh of fuel, $f_g$ the emissions factor in tonnes of carbon dioxide per MWh of fuel, and $p^{\mathrm{CO_2}}$ the assumed variable carbon cost in EUR per tonne. Use the same fuel-energy basis for $\eta_g$, $p^{\mathrm{fuel}}$ and $f_g$. Let $v_g$ denote other variable operation and maintenance costs in EUR per electrical MWh.
+
+With these quantities held constant over the increment, the marginal cost $c_g$, in EUR per electrical MWh, is
+
+$$
+\begin{aligned}
+c_g
+  &= \frac{p^{\mathrm{fuel}}}{\eta_g}
+     + p^{\mathrm{CO_2}}\frac{f_g}{\eta_g}
+     + v_g \\
+  &= \frac{p^{\mathrm{fuel}}+p^{\mathrm{CO_2}}f_g}{\eta_g} + v_g .
+\end{aligned}
+$$ {#eq-cal-market-marginal-cost}
+
+In @eq-cal-market-marginal-cost, both fuel-related terms depend on how much fuel is needed for the additional output. Variable maintenance is already expressed per electrical MWh and enters directly.
+
+## A one-unit calculation {#sec-cal-market-calculation}
+
+### Input costs and price comparison
+
+::: {.callout-note title="Worked example · Illustrative inputs"}
+Let $\eta_g=0.60$, $p^{\mathrm{fuel}}=36$ EUR per MWh of fuel, $f_g=0.20$ tonnes per MWh of fuel, $p^{\mathrm{CO_2}}=75$ EUR per tonne and $v_g=4$ EUR per electrical MWh. These values were chosen for arithmetic and have no observed market period.
+
+| Cost component | Calculation | EUR per electrical MWh |
+|:---|---:|---:|
+| Fuel | $36/0.60$ | 60 |
+| Carbon | $(0.20/0.60)\times75$ | 25 |
+| Variable maintenance | $4$ | 4 |
+| **Total** | $60+25+4$ | **89** |
+
+: Illustrative incremental cost of one electrical MWh. {#tbl-cal-market-components}
+
+The cost in @tbl-cal-market-components is 89 EUR per electrical MWh. If a sale of the increment is available at 95 EUR/MWh and involves no further cost, the unit earns a contribution of $95-89=6$ EUR on that additional MWh under the stated assumptions.
+:::
+
+![Illustrative fuel, carbon and variable maintenance contributions to marginal generation cost. The total is 89 EUR per electrical MWh.](figures/marginal-cost-components.png){#fig-cal-market-components fig-alt="Horizontal bars show fuel at 60, carbon at 25 and variable maintenance at 4 euros per electrical megawatt-hour. Fuel accounts for more than half of the 89-euro total." width="85%"}
+
+Fuel is the largest cost component at the inputs shown in @fig-cal-market-components. Its price sensitivity follows from @eq-cal-market-marginal-cost. At the stated efficiency, an increase of 1 EUR per MWh of fuel raises marginal cost by about 1.67 EUR per electrical MWh when the other inputs stay fixed. The figure uses the synthetic values from @tbl-cal-market-components.
+
+## From plant cost to a market hypothesis
+
+A trader could compare costs such as the one in @sec-cal-market-calculation across available technologies to form a hypothesis about the marginal unit. In a simple cost-ordered supply stack, greater residual demand reaches further into higher-cost capacity. @hirth2013_market_value [§1, p. 219] uses this mechanism to explain how additional wind and solar supply can affect prices. The paper supports the mechanism. The values above describe only the illustrative unit.
+
+::: {.callout-warning title="Common error · Treating plant cost as a clearing price"}
+A single unit's incremental cost does not determine the price. Which supply is available, how much demand must be served, and which constraints bind also matter. The local calculation assumes continuous operation and omits start-up, ramping and opportunity costs.
+:::
+
+**Exercise.** Increase the illustrative fuel price from 36 to 42 EUR per MWh of fuel while holding the other inputs fixed. Calculate the revised marginal cost and determine whether an otherwise identical 95 EUR/MWh sale covers it.

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "P01.C01.L03",
+  "findings": [
+    {
+      "id": "L03-Q-01",
+      "role": "domain",
+      "reviewer_id": "p09_science",
+      "severity": "minor",
+      "location": "Closed-area worked example and Exercise 1",
+      "description": "Corrective-action scope and solution terminology needed alignment.",
+      "evidence": "review-quant.md",
+      "status": "resolved",
+      "correction": "Keep the toy balance closed and use driving supply consistently.",
+      "rechecked_by": "p09_science",
+      "recheck_evidence": "review-quant.md"
+    },
+    {
+      "id": "L03-Q-02",
+      "role": "pedagogy_continuity",
+      "reviewer_id": "p09_science",
+      "severity": "minor",
+      "location": "Five-minute comparison",
+      "description": "The residual's relation to the physical example was implicit.",
+      "evidence": "review-quant.md",
+      "status": "resolved",
+      "correction": "Define a separate scheduled-to-measured residual.",
+      "rechecked_by": "p09_science",
+      "recheck_evidence": "review-quant.md"
+    },
+    {
+      "id": "L03-CITE-01",
+      "role": "citation_evidence",
+      "reviewer_id": "p09_render_check",
+      "severity": "minor",
+      "location": "Continuous balancing and settlement",
+      "description": "The citation appeared after the general settlement comparison.",
+      "evidence": "review-citations.md",
+      "status": "resolved",
+      "correction": "Move the attribution to the supported continuous-balancing claim.",
+      "rechecked_by": "p09_render_check",
+      "recheck_evidence": "review-citations.md"
+    },
+    {
+      "id": "L03-CITE-02",
+      "role": "citation_evidence",
+      "reviewer_id": "p09_render_check",
+      "severity": "minor",
+      "location": "Synchronous area definition",
+      "description": "A local-transient statement had no direct support in the cited passages.",
+      "evidence": "review-citations.md",
+      "status": "resolved",
+      "correction": "Use the verified synchronous-area scope and the initial coherent response.",
+      "rechecked_by": "p09_render_check",
+      "recheck_evidence": "review-citations.md"
+    },
+    {
+      "id": "L03-PUB-01",
+      "role": "publication",
+      "reviewer_id": "p09_render_check",
+      "severity": "minor",
+      "location": "Narrow layout of worked cases",
+      "description": "The case table extended beyond the mobile viewport.",
+      "evidence": "review-publication.md",
+      "status": "resolved",
+      "correction": "Keep the fixed requirement in prose and compact the comparison table.",
+      "rechecked_by": "p09_render_check",
+      "recheck_evidence": "review-publication.md"
+    }
+  ]
+}

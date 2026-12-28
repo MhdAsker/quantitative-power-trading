@@ -1,0 +1,4 @@
+interface:
+  display_name: "Section Planning"
+  short_description: "Plan one authorized textbook section"
+  default_prompt: "Use $section-planning to prepare the authorized section plan."

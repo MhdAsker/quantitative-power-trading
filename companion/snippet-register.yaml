@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "snippets": [
+    {
+      "id": "lst-cal-forecast-seasonal",
+      "lesson_id": null,
+      "candidate_lesson_ids": [
+        "P06.C01.L03"
+      ],
+      "purpose": "Evaluate eligible historical inputs before scoring a weekly baseline.",
+      "source_file": "editorial/calibration-samples/sample-statistical-forecasting.qmd",
+      "equation_id": "eq-cal-forecast-seasonal",
+      "required_inputs": [
+        "Illustrative hourly origin, prior prices and later observations declared inline"
+      ],
+      "dependencies": [
+        "Python standard library"
+      ],
+      "expected_stdout": [
+        "Forecasts (EUR/MWh): [54, 55, 59]",
+        "Errors (EUR/MWh): [8, -7, 0]",
+        "MAE: 5.0 EUR/MWh"
+      ],
+      "test": "scripts/validate_lab.py --execute",
+      "companion_notebook": "companion/notebooks/phase06-price-calibration.ipynb",
+      "verification_status": "verified_calibration",
+      "last_executed_on": "2026-12-10"
+    },
+    {
+      "id": "lst-cal-bess-balance",
+      "lesson_id": null,
+      "candidate_lesson_ids": [
+        "P01.C04.L02",
+        "P11.C01.L02"
+      ],
+      "purpose": "Reconcile stored energy and gross cash with grid-side power.",
+      "source_file": "editorial/calibration-samples/sample-bess.qmd",
+      "equation_id": "eq-cal-bess-energy",
+      "required_inputs": [
+        "Illustrative battery efficiencies, capacities and prices declared inline"
+      ],
+      "dependencies": [
+        "Python standard library"
+      ],
+      "expected_stdout": [
+        "Stored energy (MWh): 0.50, 1.45, 0.50",
+        "Gross energy cash flow: 32.20 EUR"
+      ],
+      "test": "scripts/validate_lab.py --execute",
+      "companion_notebook": null,
+      "verification_status": "verified_calibration",
+      "last_executed_on": "2026-12-10"
+    },
+    {
+      "id": "lst-cal-industrial-schedule",
+      "lesson_id": null,
+      "candidate_lesson_ids": [
+        "P12.C02.L02"
+      ],
+      "purpose": "Verify equivalent-service and meter feasibility before comparing costs.",
+      "source_file": "editorial/calibration-samples/sample-industrial-flexibility.qmd",
+      "equation_id": "eq-cal-industrial-feasibility",
+      "required_inputs": [
+        "Illustrative process envelope and compared schedules declared inline"
+      ],
+      "dependencies": [
+        "Python standard library"
+      ],
+      "expected_stdout": [
+        "Baseline: 112.00 EUR",
+        "Shifted: 82.00 EUR",
+        "Difference: 30.00 EUR"
+      ],
+      "test": "scripts/validate_lab.py --execute",
+      "companion_notebook": null,
+      "verification_status": "verified_calibration",
+      "last_executed_on": "2026-12-10"
+    }
+  ]
+}

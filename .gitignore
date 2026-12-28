@@ -1,0 +1,26 @@
+_book/
+editorial/calibration-samples/_calibration/
+.quarto/
+**/.quarto/
+**/.jupyter_cache/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Generated research and data artifacts are admitted only by explicit review.
+data/raw/
+data/processed/
+experiments/results/
+artifacts/
+.env.*
+!.env.example
+**/.ipynb_checkpoints/
+*.egg-info/
+
+
+/.quarto/
+**/*.quarto_ipynb

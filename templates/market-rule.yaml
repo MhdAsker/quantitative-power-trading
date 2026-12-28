@@ -1,0 +1,6 @@
+{
+  "id": null, "document_id": null, "topic": null, "jurisdiction": null,
+  "market": null, "zone": null, "product": null, "effective_from": null, "effective_to": null,
+  "statement": null, "locator": null, "verification_status": "pending", "lesson_ids": [],
+  "verified_on": null, "next_review": null, "supersedes_rule_id": null
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "always": [
+    "domain",
+    "pedagogy_continuity",
+    "editorial",
+    "publication"
+  ],
+  "curriculum_reviews": {
+    "pedagogical": [
+      "pedagogy_continuity"
+    ],
+    "continuity": [
+      "pedagogy_continuity"
+    ],
+    "citation": [
+      "citation_evidence"
+    ],
+    "mathematics": [
+      "mathematics_statistics"
+    ],
+    "code": [
+      "computational"
+    ],
+    "market": [
+      "electricity_market"
+    ],
+    "statistics_ml": [
+      "forecasting_ml"
+    ],
+    "optimization": [
+      "optimization_risk"
+    ],
+    "bess": [
+      "bess"
+    ],
+    "industrial_flexibility": [
+      "industrial_flexibility"
+    ]
+  },
+  "conditional": {
+    "external_claims": [
+      "citation_evidence"
+    ],
+    "mathematics": [
+      "mathematics_statistics"
+    ],
+    "executable_code": [
+      "computational"
+    ],
+    "market_rules": [
+      "electricity_market",
+      "citation_evidence"
+    ],
+    "forecasting": [
+      "forecasting_ml"
+    ],
+    "optimization_or_risk": [
+      "optimization_risk",
+      "mathematics_statistics"
+    ],
+    "bess": [
+      "bess"
+    ],
+    "industrial_flexibility": [
+      "industrial_flexibility"
+    ],
+    "trading_economics": [
+      "trading_economics"
+    ]
+  },
+  "roles": {
+    "domain": {
+      "scope": "Physical or economic mechanism, applicability and domain terminology."
+    },
+    "pedagogy_continuity": {
+      "scope": "Prerequisites, scope, concept ownership, objectives, sequence and assessment."
+    },
+    "editorial": {
+      "scope": "Original explanation, authorial voice, transitions and preservation of meaning."
+    },
+    "publication": {
+      "scope": "Actual Quarto render, navigation, references, equations and layout."
+    },
+    "citation_evidence": {
+      "scope": "Claim support, exact source locators, source versions, rights and citations."
+    },
+    "mathematics_statistics": {
+      "scope": "Definitions, assumptions, derivations, units and independent calculations."
+    },
+    "computational": {
+      "scope": "Executable listings, fixtures, companion work, output and reproducibility."
+    },
+    "electricity_market": {
+      "scope": "Primary market authority by venue, geography, product and effective date."
+    },
+    "forecasting_ml": {
+      "scope": "Forecast theory, information timing, baselines, temporal validation and scores."
+    },
+    "optimization_risk": {
+      "scope": "Feasible set, objective, solver, non-anticipativity and risk measures."
+    },
+    "bess": {
+      "scope": "Energy balance, operating envelope, commitment accounting and revenue scope."
+    },
+    "industrial_flexibility": {
+      "scope": "Equivalent process service, technical constraints and cost attribution."
+    },
+    "trading_economics": {
+      "scope": "Decision information, execution, exposures, costs and settled versus modeled outcomes."
+    }
+  }
+}

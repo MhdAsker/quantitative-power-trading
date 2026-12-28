@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "lesson_id": "P01.C01.L04",
+  "findings": [
+    {
+      "id": "L04-Q-01",
+      "role": "domain",
+      "reviewer_id": "p09_final_science",
+      "severity": "major",
+      "location": "Industrial process and exercise 3",
+      "description": "Discrete operating states would leave the exercise's 1 MW receiving headroom unusable.",
+      "evidence": "review-quant.md",
+      "status": "resolved",
+      "correction": "Specify that the divisible process can take any interval mean from 0 to 4 MW and verify the resulting energy transfer.",
+      "rechecked_by": "p09_final_science",
+      "recheck_evidence": "review-quant.md"
+    },
+    {
+      "id": "L04-Q-02",
+      "role": "pedagogy_continuity",
+      "reviewer_id": "p09_final_science",
+      "severity": "minor",
+      "location": "Meter boundary cross-reference",
+      "description": "The prose implied the sites in Lessons 2 and 4 were the same.",
+      "evidence": "review-quant.md",
+      "status": "resolved",
+      "correction": "Reuse the measurement-boundary convention and give the illustration a single declared site point.",
+      "rechecked_by": "p09_final_science",
+      "recheck_evidence": "review-quant.md"
+    }
+  ]
+}

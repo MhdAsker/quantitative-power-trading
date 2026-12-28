@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Contract for a small experimental protocol and its generated execution receipt",
+  "required_protocol_fields": [
+    "id", "lesson_ids", "question", "datasets", "market_rule_version",
+    "forecast_information_contract", "training_period", "validation_period", "test_period",
+    "model", "optimization", "random_seed", "dependencies", "execution_command",
+    "expected_artifacts", "metrics", "status", "limitations"
+  ],
+  "allowed_protocol_status": ["configured", "withdrawn"],
+  "required_execution_fields": [
+    "run_id", "status", "execution_time_utc", "command", "python", "platform",
+    "dependencies", "git_commit", "git_worktree_dirty", "inputs_sha256", "artifacts_sha256"
+  ],
+  "conventions": {
+    "lesson_ids": "Empty for a provisional infrastructure calibration",
+    "datasets": "Map canonical dataset ID to frozen configuration or fixture version",
+    "periods": "Use half-open, timezone-aware intervals. Null requires an explicit inapplicability rationale.",
+    "git_commit": "Null only for a workspace without a commit or when Git is unavailable",
+    "execution_state": "The receipt exists only after the outputs and hashes are written",
+    "licensing": "Check raw, processed and derivative output rights separately"
+  }
+}

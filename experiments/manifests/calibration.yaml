@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "data_basis": "synthetic",
+  "calibrations": [
+    {
+      "id": "CAL-06-A", "lesson_ids": [], "question": "Can incremental fuel, emissions and maintenance costs be reconciled in EUR per electrical MWh?",
+      "datasets": {"DS-602": "0.2.0"}, "market_rule_version": "synthetic-no-operative-rules",
+      "forecast_information_contract": null, "training_period": null, "validation_period": null, "test_period": null,
+      "model": "Constant incremental electrical efficiency; common fuel-energy basis", "optimization": null, "random_seed": null,
+      "dependencies": ["Python"], "execution_command": "python -m qpt_lab.calibrations --run-id <new-id>",
+      "expected_artifacts": ["results.json", "manifest.json"], "metrics": ["marginal_cost_eur_per_mwh"],
+      "status": "configured", "limitations": "Hand-calculable engineering fixture without a fitted model, price observations or a trading result."
+    },
+    {
+      "id": "CAL-06-B", "lesson_ids": [], "question": "Can an exact prior-week baseline reject a later revision and an unavailable target before scoring?",
+      "datasets": {"DS-601": "0.2.0"}, "market_rule_version": "synthetic-no-operative-rules",
+      "forecast_information_contract": "Fixed UTC origin in case configuration. Require eligible observation, native hourly fixture key and publication plus receipt before the origin.",
+      "training_period": null, "validation_period": null, "test_period": ["2026-01-12T00:00:00Z", "2026-01-12T03:00:00Z"],
+      "model": "168 elapsed-hour seasonal persistence", "optimization": null, "random_seed": null,
+      "dependencies": ["Python"], "execution_command": "python -m qpt_lab.calibrations --run-id <new-id>",
+      "expected_artifacts": ["results.json", "manifest.json"], "metrics": ["MAE", "RMSE", "bias", "invalid_requests_rejected"],
+      "status": "configured", "limitations": "One decision origin and three scoring intervals. No fitted model, tuning or empirical performance inference."
+    },
+    {
+      "id": "CAL-06-C", "lesson_ids": [], "question": "Does an audited linear program agree with a hand-checked optimum and report an infeasible variant?",
+      "datasets": {}, "market_rule_version": "synthetic-no-operative-rules",
+      "forecast_information_contract": null, "training_period": null, "validation_period": null, "test_period": null,
+      "model": "Illustrative two-interval electric procurement", "optimization": "SciPy linprog/HiGHS plus independent primal checks", "random_seed": null,
+      "dependencies": ["Python", "SciPy"], "execution_command": "python -m qpt_lab.calibrations --run-id <new-id>",
+      "expected_artifacts": ["results.json", "manifest.json"], "metrics": ["solution", "objective_value", "residuals", "infeasible_status"],
+      "status": "configured", "limitations": "Deterministic optimization calibration with no fit or market realization. See the formulation in the code and independent review."
+    },
+    {
+      "id": "CAL-06-D", "lesson_ids": [], "question": "Does a two-interval grid-side schedule conserve stored energy and preserve opening inventory at the horizon?",
+      "datasets": {"DS-602": "0.2.0"}, "market_rule_version": "synthetic-no-operative-rules",
+      "forecast_information_contract": "Both illustrative energy prices fixed at scheduling", "training_period": null, "validation_period": null, "test_period": null,
+      "model": "Constant efficiency and continuous stored energy", "optimization": null, "random_seed": null,
+      "dependencies": ["Python"], "execution_command": "python -m qpt_lab.calibrations --run-id <new-id>",
+      "expected_artifacts": ["results.json", "manifest.json"], "metrics": ["energy_mwh", "gross_energy_cash_flow_eur"],
+      "status": "configured", "limitations": "Forward balance check, no fit, reserve delivery, measured asset operation or settled cash."
+    },
+    {
+      "id": "CAL-06-E", "lesson_ids": [], "question": "Can a bounded illustrative process preserve service while shifting energy to a cheaper interval?",
+      "datasets": {"DS-602": "0.2.0"}, "market_rule_version": "synthetic-no-operative-rules",
+      "forecast_information_contract": "Illustrative purchase rates given at scheduling", "training_period": null, "validation_period": null, "test_period": null,
+      "model": "Equivalent fixed process energy and explicit meter boundary", "optimization": "Small divisible energy-only load shift with window and cap", "random_seed": null,
+      "dependencies": ["Python"], "execution_command": "python -m qpt_lab.calibrations --run-id <new-id>",
+      "expected_artifacts": ["results.json", "manifest.json"], "metrics": ["import_power_mw", "energy_only_savings_eur"],
+      "status": "configured", "limitations": "Illustrative feasibility example without a fitted process or verified tariff. Excludes product quality, rebound, peak charges and production profit."
+    }
+  ]
+}

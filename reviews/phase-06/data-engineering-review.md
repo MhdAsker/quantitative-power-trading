@@ -1,0 +1,33 @@
+# Independent data engineering review
+
+Reviewer `p06_forecast` · Implementer `p06_data` · 2026-12-07. Review scope is the provisional energy data contract, intake code, dataset register and rights boundary. The reviewer independently inspected the source and provider documentation and executed the checks below. Provider payload access remains a future task.
+
+## Code and reproducible checks
+
+| Area | Independent result |
+|---|---|
+| Clock and product identity | The schema stores UTC delivery bounds independently of issuance, event, publication, receipt, retrieval and decision clocks. The Berlin spring transition produced 23 hourly or 92 quarter-hourly intervals and the autumn transition produced 25 or 100. Repeated local wall-clock times remain distinct. |
+| Quality and revisions | Duplicate revision identity and overlapping intervals in a native series were rejected. A valid earlier vintage and a later missing revision both survived Parquet round-trip. Coverage depends on which vintages are supplied to the function. |
+| Units and tabular intake | Incompatible power/price units, contradictory duration and malformed CSV headers were rejected. Negative price and zero-valued power inputs remained valid. A canonical Arrow table preserved UTC timestamps, nullable receipt and distinct revisions in PyArrow 25.0.1. |
+| Raw preservation | Sixteen concurrent mock captures of identical bytes produced one hash-addressed payload path and distinct retrieval timestamps. A locally changed payload at the existing hash address was rejected. The mock transport received the request object and the serializer preserved literal bytes. |
+
+All 11 data tests passed on the locked Windows environment. These are local fixture checks. API authentication, provider file formats and licence applicability require exact series-level adapters and separate tests. The intake module writes a payload snapshot. Retain the retrieval event and transformation lineage through the dataset manifest. [Schema](../../DATA_SCHEMA.yaml) · [Data policy](../../DATA_POLICY.md) · [Data intake tests](../../tests/test_energy_data.py)
+
+## Source and rights spot checks
+
+| Source | Verified scope and remaining boundary |
+|---|---|
+| DS-101 · SMARD | The provider publishes general CC BY 4.0 attribution terms together with a caveat for wholesale prices. Keeping redistribution unresolved for the intended price series is defensible. An export obtained later cannot recover first receipt by itself. [SMARD data use](https://www.smard.de/en/datennutzung) |
+| DS-102 · ENTSO-E | The administration guide, §3.11, describes administrator approval and API tokens. Platform and item documentation identify the dissemination route. A token request, archived publication and exact series reuse remain separate checks. [Platform administration guide](https://transparency.entsoe.eu/content/static_content/download?loggedUserIsPrivileged=false&path=%2FStatic+content%2Fknowledge+base%2FEMFIP-administration_guide_v3.9.pdf#page=80) |
+| DS-103, DS-110 and DS-111 · Weather | The DWD directory contains separate ICON-D2 and ensemble families. ECMWF's CC BY 4.0 statement covers its named Open Data subset with terms and attribution. Model grids and dissemination differ. ERA5 is identified as reanalysis, with an assimilated historical information set. Its meteorological fields do not supply a past operational forecast vintage. [DWD product directory](https://opendata.dwd.de/weather/nwp/v1/m/) · [ECMWF Open Data](https://www.ecmwf.int/en/forecasts/datasets/open-data) · [ERA5 documentation](https://confluence.ecmwf.int/pages/viewpage.action?navigatingVersions=true&pageId=321005572) |
+| DS-107 and DS-109 · Tender and coupling publications | German TSOs describe demand, published offers and awards by product, and JAO links dated Core DA and IDA handbooks. Product award and feasible-domain records cannot establish asset-level cash settlement or physical metered border flows. [German TSO data guide](https://www.regelleistung.net/de-de/Daten/Wo-finde-ich-welche-Daten) · [JAO publication tool](https://www.jao.eu/publication-tool) |
+| DS-113 and DS-114 · EEX gas and emissions | The provider separates internal, external and scientific licence routes. Using a displayed quote is a different permission question from sharing a historical raw or derived research series. Keep the specific intended distribution restricted pending applicable terms. [EEX licensing](https://www.eex.com/en/market-data/licensing-policies) |
+| DS-116 and DS-117 · Industry and battery | UCI states CC BY 4.0 for the Korean steel benchmark. Its `CO2(tCO2)` name and displayed ppm metadata require unit reconciliation before use. The NASA record describes laboratory ageing and lists no licence. Neither source establishes German production feasibility, commercial battery operation or trading performance. [UCI dataset](https://archive.ics.uci.edu/dataset/851/steel%2Bindustry%2Benergy%2Bconsumption) · [NASA ageing dataset](https://data.nasa.gov/dataset/li-ion-battery-aging-datasets) |
+
+The register counts 20 entries. Seventeen provider candidates report `not_retrieved`. Three repository-authored deterministic fixtures report `local_synthetic`. No source review here verifies live payload access or approves a dataset version for redistribution. [Dataset register](../../research/dataset-register.yaml)
+
+## Located findings
+
+1. **Archive coverage and a selected operational vintage differ.** An interval with one captured valid value and a later missing revision passes archive coverage. The latest missing row alone fails coverage. The helper and policy now specify archive inventory or a preselected vintage set, with both cases tested. The forecasting selector now performs clock eligibility and revision choice before applying quality so a visible withdrawal cannot resurrect the older value.
+2. **Tender documentation route.** The short DS-107 data center URL could not be opened during this review. The register now links the official data guide and tender-results interface. Exact tender download conditions and redistribution stay unresolved until the applicable payload and terms are in hand. The EEX records now link the specific licensing documentation. [Tender interface](https://www.regelleistung.net/apps/datacenter/tenders/?productTypes=SRL%2CMRL) · [EEX licensing](https://www.eex.com/en/market-data/licensing-policies)
+3. **Known acquisition boundary.** Hard-link preservation was exercised on the tested local filesystem. A future adapter must validate response status and version and document storage compatibility. Superseded, missing and later-retrieved rows never establish timely local receipt by themselves.

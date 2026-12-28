@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Native delivery-interval values in the computational laboratory",
+  "storage": {
+    "csv": "UTF-8, comma-separated, empty field for null",
+    "parquet": "Typed Arrow schema with qpt_energy_schema=1, explicit UTC timestamp timezone, microsecond precision"
+  },
+  "fields": {
+    "dataset_id": "Stable DS identifier from the dataset register",
+    "source_id": "Stable provider stream or repository-generated source identifier",
+    "bidding_zone": "Explicit zone, named oriented border or declared site or weather location",
+    "market": "Market, forecast service or physical measurement context",
+    "product": "Native provider series identity including cadence or an explicit derived product",
+    "market_rule_version": "Applicable market-rule record and product version, or explicit synthetic/non-market version",
+    "delivery_start_utc": "Inclusive start, explicit offset normalized to UTC",
+    "delivery_end_utc": "Exclusive end, greater than start",
+    "duration_hours": "Derived elapsed hours, checked when supplied",
+    "variable": "Variable identifier from the computational unit vocabulary",
+    "value": "Finite numeric value or null with missing quality flag",
+    "unit": "Canonical physical unit defined by variable",
+    "kind": "observation, operational_forecast or reanalysis",
+    "revision_id": "Explicit provider revision or declared capture-version identity",
+    "retrieved_at_utc": "Timestamp of this capture. Does not imply availability at prior decisions.",
+    "published_at_utc": "Nullable timestamp of this revision's publication",
+    "available_at_utc": "Nullable timestamp of first demonstrated receipt or operational visibility",
+    "issued_at_utc": "Issuance time required for operational forecasts and unused otherwise",
+    "observed_at_utc": "Event or defensible measurement timestamp required for observations",
+    "decision_time_utc": "Nullable replay annotation. Eligibility remains relative to the actual query origin.",
+    "member_id": "Nullable ensemble member identifier, stable within the issuing model",
+    "quality_flag": "valid, estimated, suspect or missing"
+  },
+  "identity": [
+    "dataset_id", "source_id", "bidding_zone", "market", "product",
+    "market_rule_version", "variable", "kind", "member_id",
+    "delivery_start_utc", "delivery_end_utc", "issued_at_utc", "revision_id"
+  ]
+}

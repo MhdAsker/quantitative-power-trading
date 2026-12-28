@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "required": [
+    "id", "key", "type", "title", "authors", "year", "venue", "doi", "url",
+    "accessible_version", "access", "metadata_status", "content_status",
+    "review_status", "peer_review_status", "retrieved_on", "verified_on",
+    "domains", "lesson_ids", "locators", "limitations", "licensing",
+    "redistribution", "version_history"
+  ],
+  "enums": {
+    "type": ["official_market", "official_data", "foundational", "peer_reviewed", "preprint", "industry_report", "software"],
+    "access": ["public_readable", "open_access", "restricted", "inaccessible"],
+    "metadata_status": ["verified", "candidate"],
+    "content_status": ["full_text", "abstract_only", "metadata_only", "unavailable"],
+    "review_status": ["pending", "accepted", "rejected"],
+    "peer_review_status": ["peer_reviewed", "preprint", "not_applicable"],
+    "redistribution": ["unknown", "restricted", "permitted"]
+  },
+  "optional": [
+    "reviewer", "discovered_by", "supersedes_source_id", "related_source_ids",
+    "publication_date_note", "licence_locator"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "lesson_id": null,
+  "curriculum_version": null,
+  "curriculum_edition": null,
+  "curriculum_sha256": null,
+  "planner_id": null,
+  "research_scope": {"status": "draft", "authorized_by": null, "authorized_on": null},
+  "approval": {"status": "draft", "approved_by": null, "approved_on": null},
+  "scope": {
+    "motivating_problem": null,
+    "objectives_and_exit_checks": [],
+    "prerequisites_to_refresh": [],
+    "approved_prerequisite_handoffs": [],
+    "concepts_to_introduce": [],
+    "concepts_to_defer": [],
+    "subsection_sequence": [],
+    "intuition_and_theory": [],
+    "assumptions_and_limits": [],
+    "decision_and_applications": [],
+    "transition_to_subsequent_lesson": null
+  },
+  "worked_example": {
+    "input_values_units_and_time_basis": [],
+    "expected_intermediate_checks": [],
+    "interpretation_and_limitation": null
+  },
+  "mathematics": {
+    "symbols_and_units": [],
+    "definitions_equations_and_derivations": [],
+    "derivation_depth_and_reason": null,
+    "boundary_case": null
+  },
+  "code": {"mode": null, "snippet_task_or_omission_reason": null, "companion_path": null, "test_and_fixture": null},
+  "figures": [],
+  "evidence": {
+    "research_questions": [],
+    "required_source_categories": [],
+    "market_rule_ids_and_effective_dates": [],
+    "dataset_licence_and_vintage": null,
+    "unresolved_gaps": []
+  },
+  "routing_tags": [],
+  "assessment": {"exercises_and_expected_competencies": [], "applicable_review_roles": [], "estimated_words": null}
+}

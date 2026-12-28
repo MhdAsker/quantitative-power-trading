@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "lesson_id": "P01.C01.L01",
+  "findings": [
+    {
+      "id": "MATH-01",
+      "role": "domain",
+      "reviewer_id": "p08_math",
+      "location": "Half-hour update",
+      "description": "The first estimate did not specify the within-half-hour profile shown in the figure.",
+      "evidence": "review-quantitative.md",
+      "severity": "minor",
+      "correction": "State a constant 4 MW baseline and verify the second-quarter attribution.",
+      "status": "resolved",
+      "rechecked_by": "p08_math",
+      "recheck_evidence": "recheck-quantitative.md"
+    },
+    {
+      "id": "CITE-01",
+      "role": "citation_evidence",
+      "reviewer_id": "p08_evidence",
+      "location": "Rate and amount discussion",
+      "description": "Equipment capability wording reached beyond the cited packet scope.",
+      "evidence": "review-citations.md",
+      "severity": "minor",
+      "correction": "Make the 4 MW declared capability explicitly hypothetical.",
+      "status": "resolved",
+      "rechecked_by": "p08_evidence",
+      "recheck_evidence": "recheck-citations.md"
+    },
+    {
+      "id": "L01-ED-01",
+      "role": "pedagogy_continuity",
+      "reviewer_id": "p08_reader",
+      "location": "Opening",
+      "description": "The objectives and absence of prerequisites were implicit.",
+      "evidence": "review-editorial.md",
+      "severity": "minor",
+      "correction": "Add a compact orientation sentence.",
+      "status": "resolved",
+      "rechecked_by": "p08_reader",
+      "recheck_evidence": "recheck-editorial.md"
+    },
+    {
+      "id": "L01-ED-02",
+      "role": "editorial",
+      "reviewer_id": "p08_reader",
+      "location": "Half-hour update and interpretation",
+      "description": "The examples' two different 0.50 MWh values could be conflated.",
+      "evidence": "review-editorial.md",
+      "severity": "minor",
+      "correction": "Separate the examples and name the estimate baseline.",
+      "status": "resolved",
+      "rechecked_by": "p08_reader",
+      "recheck_evidence": "recheck-editorial.md"
+    },
+    {
+      "id": "L01-ED-03",
+      "role": "editorial",
+      "reviewer_id": "p08_reader",
+      "location": "Exercise 1",
+      "description": "The targets for the comparison were ambiguous.",
+      "evidence": "review-editorial.md",
+      "severity": "minor",
+      "correction": "Identify energy sum and time-weighted mean explicitly.",
+      "status": "resolved",
+      "rechecked_by": "p08_reader",
+      "recheck_evidence": "recheck-editorial.md"
+    },
+    {
+      "id": "L01-ED-04",
+      "role": "pedagogy_continuity",
+      "reviewer_id": "p08_reader",
+      "location": "Feasibility comparison",
+      "description": "The within-quarter steps could be mistaken for attainable profiles.",
+      "evidence": "review-editorial.md",
+      "severity": "suggestion",
+      "correction": "Mark the example as idealized.",
+      "status": "resolved",
+      "rechecked_by": "p08_reader",
+      "recheck_evidence": "recheck-editorial.md"
+    },
+    {
+      "id": "PUB-01",
+      "role": "publication",
+      "reviewer_id": "p08_publication",
+      "location": "Initial private HTML listing",
+      "description": "The initial reader artifact lacked execution and displayed a broken link and source markup.",
+      "evidence": "Initial Quarto warning and inspection of preview p01-c01-l01-eb_meuo7.",
+      "severity": "major",
+      "correction": "Switch to executable backtick fences and verify the actual linked cell and output.",
+      "status": "resolved",
+      "rechecked_by": "p08_publication",
+      "recheck_evidence": "review-publication.md"
+    },
+    {
+      "id": "PUB-02",
+      "role": "publication",
+      "reviewer_id": "p08_publication",
+      "location": "Initial 420 px view of the conversion",
+      "description": "The initial conversion extended beyond the viewport.",
+      "evidence": "Initial independent Chrome narrow-view check.",
+      "severity": "minor",
+      "correction": "Split the conversion and shorten the numbered display.",
+      "status": "resolved",
+      "rechecked_by": "p08_publication",
+      "recheck_evidence": "review-publication.md"
+    }
+  ]
+}

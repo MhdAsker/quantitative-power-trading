@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "lesson_id": "P01.C01.L04",
+  "curriculum_version": "1.0.0-rc.1",
+  "curriculum_edition": "phase-03-candidate",
+  "curriculum_sha256": "99060625be6f551cb8d7f4c859cb67294e1c0c2bd5ad605fb40dd6bcc6010061",
+  "planner_id": "codex-editor",
+  "research_scope": {
+    "status": "authorized",
+    "authorized_by": "codex-editor",
+    "authorized_on": "2026-12-18"
+  },
+  "approval": {
+    "status": "approved",
+    "approved_by": "codex-editor",
+    "approved_on": "2026-12-18",
+    "research_packet_sha256": "f96ae15baff12f6fe34ce6a0befde5507055de084423a1de5ebefc36e3afbc41"
+  },
+  "scope": {
+    "motivating_problem": "Explain why two one-hour schedules delivering 4 MWh require different interval-average peaks.",
+    "objectives_and_exit_checks": [
+      "Distinguish equal-energy profiles and explain why shifting changes system needs",
+      "Diagnose the misconception “equal total MWh implies equal capacity needs” in the worked example."
+    ],
+    "prerequisites_to_refresh": [
+      "L02 and L03 are reviewed antecedents authorized for use within this batch."
+    ],
+    "approved_prerequisite_handoffs": [
+      "editorial/sections/P01.C01.L01/handoff.md"
+    ],
+    "concepts_to_introduce": [
+      "delivery interval",
+      "baseload",
+      "peak load",
+      "flexible consumption"
+    ],
+    "concepts_to_defer": [],
+    "subsection_sequence": [
+      "Read delivery profiles",
+      "Derive energy and peak",
+      "Compare two profiles by hand",
+      "Test the comparison in Python",
+      "Relate shifting and asset constraints",
+      "Exercises"
+    ],
+    "intuition_and_theory": [],
+    "assumptions_and_limits": [
+      "Four equal 0.25 h intervals, one demand-positive site meter, only interval averages are constrained.",
+      "Illustrative industrial shift preserves identical process service under declared windows and power cap."
+    ],
+    "decision_and_applications": [],
+    "transition_to_subsequent_lesson": "Hand off profiles as requirements for generation and operating constraints."
+  },
+  "worked_example": {
+    "input_values_units_and_time_basis": [
+      "Peaked site profile 2,6,2,6 MW; flat 4,4,4,4 MW; four quarter hours."
+    ],
+    "expected_intermediate_checks": [
+      "4 MWh in each hour; peaks 6 and 4 MW; 0.50 MWh shifted in each pair.",
+      "Check optional illustrative BESS rated power against the 2 MW action."
+    ],
+    "interpretation_and_limitation": "An interval peak addresses a stated averaging duration. Equal energy alone does not determine feasibility, cost or process equivalence."
+  },
+  "mathematics": {
+    "symbols_and_units": [],
+    "definitions_equations_and_derivations": [
+      "sum interval MWh and compute peak MW"
+    ],
+    "derivation_depth_and_reason": "sum interval MWh and compute peak MW",
+    "boundary_case": null
+  },
+  "code": {
+    "mode": "snippet",
+    "snippet_task_or_omission_reason": "aggregate two delivery profiles and compare their peaks",
+    "companion_path": null,
+    "test_and_fixture": null
+  },
+  "figures": [
+    {
+      "subject": "Delivery profiles and flexibility",
+      "design": "Show the inputs and result of the demonstration with units and timing. Task: aggregate two delivery profiles and compare their peaks."
+    }
+  ],
+  "evidence": {
+    "research_questions": [
+      "Which conditions make this comparison meaningful? Contrast 2, 6, 2, 6 MW with four flat 4 MW quarters.",
+      "Identify findings, governing clauses or data definitions for delivery interval, baseload, peak load, flexible consumption. Verify this boundary: use simple interval schedules."
+    ],
+    "required_source_categories": [
+      "operator engineering documentation or established power-systems textbook"
+    ],
+    "market_rule_ids_and_effective_dates": [],
+    "dataset_licence_and_vintage": null,
+    "unresolved_gaps": []
+  },
+  "routing_tags": [
+    "external_claims",
+    "mathematics",
+    "executable_code"
+  ],
+  "assessment": {
+    "exercises_and_expected_competencies": [
+      {
+        "type": "mathematical",
+        "task": "Repeat the worked case after changing one input or assumption. Explain whether this interpretation still holds. use simple interval schedules."
+      },
+      {
+        "type": "conceptual",
+        "task": "Correct the statement “equal total MWh implies equal capacity needs” using the lesson's evidence or calculation."
+      }
+    ],
+    "applicable_review_roles": [
+      "citation_evidence",
+      "computational",
+      "domain",
+      "editorial",
+      "mathematics_statistics",
+      "pedagogy_continuity",
+      "publication"
+    ],
+    "estimated_words": [
+      1300,
+      2200
+    ]
+  }
+}

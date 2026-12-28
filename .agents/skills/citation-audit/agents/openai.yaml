@@ -1,0 +1,4 @@
+interface:
+  display_name: "Citation Audit"
+  short_description: "Audit claims and bibliography integrity"
+  default_prompt: "Use $citation-audit to audit citations in the authorized section."

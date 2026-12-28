@@ -1,0 +1,27 @@
+{
+  "dataset_id": "DS-603",
+  "version": "1",
+  "data_basis": "synthetic",
+  "generation_method": "Fixed arrays chosen by hand to isolate one property per diagnostic. No external records, sampling or random seed.",
+  "unit": "EUR/MWh",
+  "interval_examples": {
+    "nominal_coverage_fraction": 0.75,
+    "realized": [-10, 0, 10, 20],
+    "narrow": {"lower": [-11, -1, 11, 21], "upper": [-9, 1, 13, 23]},
+    "wide": {"lower": [-20, -10, 0, 10], "upper": [0, 10, 20, 30]}
+  },
+  "crossing_example": {
+    "levels": [0.1, 0.5, 0.9],
+    "predicted_quantiles": [-10, 5, 2]
+  },
+  "dependence_examples": {
+    "positive": [
+      {"scenario_id": "low-low", "scenario_probability": 0.5, "values": [-10, -10]},
+      {"scenario_id": "high-high", "scenario_probability": 0.5, "values": [10, 10]}
+    ],
+    "negative": [
+      {"scenario_id": "low-high", "scenario_probability": 0.5, "values": [-10, 10]},
+      {"scenario_id": "high-low", "scenario_probability": 0.5, "values": [10, -10]}
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+---
+title: "Power, energy and units"
+lesson-id: P01.C01.L01
+chapter-id: P01.C01
+lesson-anchor: sec-p01-c01-l01
+data-basis: illustrative
+jupyter: python3
+---
+
+## Power, energy and units {#sec-p01-c01-l01}
+
+A generator's record shows an average injection of 4 MW in the first fifteen minutes of a half-hour. A second record reports 500 kWh over the full half-hour. Before carrying either number into a delivery account, determine whether the two records can describe the same physical transfer. The records use different units and cover different periods, so comparing the numbers as written would tell us very little.
+
+Start with one connection between the generator and the grid. In the illustrative case, take flow from the generator into the grid as positive and suppose the two records begin at the same time. The power record gives the average rate of transfer during the first quarter-hour. The energy record gives the net amount transferred during the half-hour. We can put both records into MWh, then ask what the flow in the second quarter-hour would have to be for the records to agree.
+
+The comparison uses arithmetic and assumes no prior lessons. By the end, you can convert a quarter-hour mean into an energy amount, reconcile kWh and MWh, and explain what goes wrong when a rate is treated as an amount.
+
+### From rate to amount
+
+Electrical energy is the amount transferred over a period. Power is the rate of that transfer. The watt expresses a rate of one joule per second. The SI prefixes kilo and mega multiply the watt by $10^3$ and $10^6$, respectively, so 1 MW equals 1,000 kW. An hour contains 60 minutes. The hour in a megawatt-hour records the time factor in the energy unit. With the same hour on both sides of the conversion, 1 MWh equals 1,000 kWh [@bipm_si_2019, Tables 4, 7 and 8].
+
+Let $a$ identify the asset and $t$ one of its measurement intervals. Write $E_{a,t}$ for the net electrical energy in MWh at the connection during $t$, and $\Delta t_t$ for the strictly positive elapsed duration in hours. The interval mean power $P_{a,t}$, in MW, is the constant rate that would transfer that same net amount over that same duration. Dividing the amount by the elapsed time gives the mean, $P_{a,t}=E_{a,t}/\Delta t_t$. Rearranging gives the interval energy.
+
+$$
+E_{a,t} = P_{a,t}\Delta t_t.
+$$ {#eq-p01-c01-l01-interval-energy}
+
+The relation in @eq-p01-c01-l01-interval-energy is exact for an interval mean even when the flow varies within the interval. A single instantaneous reading of 4 MW has a different interpretation. The product of that reading and the interval duration corresponds to the energy that would be transferred if 4 MW held throughout. Using that product for the actual energy requires evidence that the reading represents the mean. A third record might list 4 MW as the generator's declared capability, with no observation of its output. Here too, the operating record and elapsed time are needed to say how much energy crossed the connection.
+
+For the first quarter-hour, write the time conversion as a product so that the units do the bookkeeping. Minutes cancel against minutes.
+
+$$
+15\,\mathrm{min}\times\frac{1\,\mathrm{h}}{60\,\mathrm{min}}
+=0.25\,\mathrm{h}.
+$$
+
+Multiplying by the mean power gives $4\,\mathrm{MW}\times0.25\,\mathrm{h}=1.00\,\mathrm{MWh}$, or 1,000 kWh.
+
+The full half-hour record reports $500\,\mathrm{kWh}=0.50\,\mathrm{MWh}$. It therefore implies a half-hour mean of $0.50\,\mathrm{MWh}/0.50\,\mathrm{h}=1\,\mathrm{MW}$. Expressed in the same energy unit, the first quarter alone amounts to twice the reported half-hour net energy. If the records refer to the same point, time alignment and sign convention and the flow stays in the injection direction, the half-hour amount must be at least 1 MWh. Under those conditions the records disagree.
+
+The sign assumption matters. If the connection can withdraw energy in the second quarter, a net withdrawal of 0.50 MWh gives a signed second-quarter energy of $-0.50\,\mathrm{MWh}$. That corresponds to a mean of $-2\,\mathrm{MW}$ over fifteen minutes and gives the reported half-hour net total. Before attributing the difference to measurement error, check the interval boundaries, measurement point and treatment of direction. Converting units has narrowed the diagnosis to conditions that can be investigated.
+
+### A half-hour estimate and its update
+
+In a separate illustration, suppose the initial estimate assumes that injection will hold at 4 MW throughout the half-hour. That gives $4\,\mathrm{MW}\times0.50\,\mathrm{h}=2.00\,\mathrm{MWh}$. A later report gives two consecutive quarter-hour means of 4 MW and 2 MW at the same connection. For the revised estimate, apply @eq-p01-c01-l01-interval-energy to each interval and add the energy amounts. The intervals share an endpoint and their interiors are disjoint, so no duration is counted twice.
+
+| Elapsed time | Mean injection (MW) | Duration (h) | Interval energy (MWh) |
+|---|---:|---:|---:|
+| 0–15 min | 4 | 0.25 | 1.00 |
+| 15–30 min | 2 | 0.25 | 0.50 |
+| **0–30 min** | **3** | **0.50** | **1.50** |
+
+The first quarter still contributes 1 MWh. The entire 0.50 MWh reduction from the initial estimate comes from the second quarter, where the revised mean is 2 MW lower for 0.25 h. Recovering a mean for the full period requires dividing the revised total by the full duration, which gives 3 MW. The two quarter-hour means have equal weight here because their durations are equal. For unequal durations, each mean contributes in proportion to the time it represents. Adding the two means produces a value in MW and does not compute either the total energy or the half-hour mean.
+
+The rectangles in @fig-p01-c01-l01-interval-energy represent the amounts associated with the two reported means. Each width is in hours and each height is in MW, so the areas are in MWh. The dashed line records the initial 4 MW assumption across the half-hour. These are equivalent constant rates for the calculation. The quarter-hour reports give no measured trajectory inside either rectangle.
+
+![Illustrative quarter-hour means and their energy amounts. The shaded rectangles give 1.00 and 0.50 MWh. The dashed line marks the initial 4 MW assumption.](../figures/p01-c01-l01-interval-energy.svg){#fig-p01-c01-l01-interval-energy fig-alt="Two rectangles span consecutive quarter hours. The 4 MW rectangle covers 1 MWh and the 2 MW rectangle covers 0.5 MWh. A dashed line at 4 MW crosses both quarters."}
+
+A mean also gives an incomplete picture of feasibility. Compare two idealized first-quarter profiles. The first is constant at 4 MW. The second runs at 2 MW for 7.5 minutes and 6 MW for 7.5 minutes. Its energy is $2\times0.125+6\times0.125=1.00$ MWh, equal to the first profile's energy. A hypothetical 5 MW limit on instantaneous injection would be respected by the first profile and exceeded by the second. The energy record can establish the delivered amount. To check a pointwise limit or determine how quickly power changed, obtain measurements or operational constraints at a resolution suited to that question.
+
+### Compare like quantities in an operational record
+
+Bundesnetzagentur's SMARD explanation gives a German reporting example. In the generation and consumption plots it describes, each quarter-hour value gives the energy in MWh for that period [@bnetza_smard_energy_power, “The difference between megawatt hours and megawatts”]. For such a plot, a reading of 1 MWh with a quarter-hour duration would imply a mean of 4 MW. This is a conversion of the plotted quantity, with no inference about the highest power reached in the period. The engineering glossary in National Grid Electricity Distribution's network planning methodology likewise identifies MWh as an energy unit [@nged_ndp_methodology_2026, p. 48].
+
+Consider a trader comparing an expected injection with a metered volume. At the stated connection, the revised half-hour estimate is 0.50 MWh below the original estimate. To compare either figure with a commercial position, check that the position and meter records describe the same delivery window and direction at a compatible boundary. An engineer assessing the connection needs a different check. Even if the expected volume matches the metered amount, the instantaneous limit still has to be tested against a power profile or an appropriate bound.
+
+### Compute the two interval amounts
+
+In @lst-p01-c01-l01-interval-energy, the two arrays carry the quarter-hour means and durations in matching order. Element-wise multiplication applies @eq-p01-c01-l01-interval-energy to both pairs. The sum aggregates the resulting energy amounts. The conversion check uses a factor of 1,000 because the durations are already embodied in the MWh values. A [companion implementation](../../companion/src/qpt_lab/quantities.py) provides reusable unit and duration checks for other inputs.
+
+```{python}
+#| label: lst-p01-c01-l01-interval-energy
+#| lst-cap: Convert paired illustrative quarter-hour means and durations to energy.
+import numpy as np
+
+asset_power_mw = np.array([4.0, 2.0])
+duration_hours = np.array([15.0, 15.0]) / 60.0
+interval_energy_mwh = asset_power_mw * duration_hours
+total_energy_mwh = interval_energy_mwh.sum()
+interval_energy_kwh = 1_000.0 * interval_energy_mwh
+np.testing.assert_allclose(interval_energy_kwh, [1_000.0, 500.0])
+print(f"By interval: {interval_energy_mwh.tolist()} MWh")
+print(f"Combined: {total_energy_mwh:.2f} MWh")
+```
+
+The output reproduces the hand calculation. The vector operation pairs each mean with the duration in the same array position. Shape alone cannot tell whether records came from the same boundary or whether intervals are in the right order. The listing uses two deliberately aligned inputs. For operational records, check those conditions before multiplying or summing.
+
+### Exercises
+
+1. Three consecutive illustrative intervals have mean injections of 2 MW for 15 minutes, 4 MW for 30 minutes and 6 MW for 45 minutes. Convert each duration to hours, find the total MWh and recover the mean MW across the full period. Explain why the sum of the readings cannot give total energy and why their ordinary arithmetic mean differs from the full-period mean.
+2. A colleague says, “The meter shows 500 kWh, so the generator delivered 500 kW.” Give one duration that would imply a 500 kW mean and use the worked example to show how the implied mean changes for a half-hour. State what could be inferred about instantaneous power.
+3. Add a check to the listing for a zero mean over a positive elapsed duration. Predict the output in MWh before running the check. Explain how a zero signed mean could arise at a connection where the direction can change within the interval.
+
+Each comparison has treated the connection as a fixed measurement point. The next distinction is between readings taken at different points, where generation, load and the electricity transferred across the intervening equipment need to be accounted for explicitly.

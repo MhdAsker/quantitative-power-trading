@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: validate-book
+        name: validate book infrastructure
+        entry: python scripts/validate_all.py
+        language: system
+        pass_filenames: false
+

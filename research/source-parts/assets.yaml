@@ -1,0 +1,464 @@
+{
+  "sources": [
+    {
+      "id": "SRC-0301",
+      "key": "hirth2013_market_value",
+      "type": "peer_reviewed",
+      "title": "The market value of variable renewables: The effect of solar wind power variability on their relative price",
+      "authors": [
+        "Hirth, Lion"
+      ],
+      "year": 2013,
+      "venue": "Energy Economics 38, 218–236",
+      "doi": "10.1016/j.eneco.2013.02.004",
+      "url": "https://doi.org/10.1016/j.eneco.2013.02.004",
+      "accessible_version": "https://neon.energy/Hirth-2013-Market-Value-Renewables-Solar-Wind-Power-Variability-Price.pdf",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        2,
+        13
+      ],
+      "lesson_ids": [
+        "P02.C01.L03",
+        "P02.C03.L01",
+        "P02.C03.L02",
+        "P02.C03.L03",
+        "P09.C01.L01"
+      ],
+      "locators": [
+        "1 Introduction, p. 219, value-factor definition",
+        "3 Market data, especially descriptive German results and Table 3",
+        "4 European modeling and sensitivities"
+      ],
+      "limitations": "Historical market regime and scenario-specific estimates. The value factor here uses a time-weighted base price. The paper's focal effect is generation timing, distinct from balancing and grid costs.",
+      "licensing": "Copyright Elsevier, rights reserved on inspected PDF",
+      "redistribution": "restricted",
+      "version_history": [
+        "Author-hosted version of record; publisher provides subtitle missing from Crossref main title"
+      ]
+    },
+    {
+      "id": "SRC-0302",
+      "key": "narajewski2022_auction_bidding",
+      "type": "peer_reviewed",
+      "title": "Optimal bidding in hourly and quarter-hourly electricity price auctions: Trading large volumes of power with market impact and transaction costs",
+      "authors": [
+        "Narajewski, Michał",
+        "Ziel, Florian"
+      ],
+      "year": 2022,
+      "venue": "Energy Economics 110, 105974",
+      "doi": "10.1016/j.eneco.2022.105974",
+      "url": "https://doi.org/10.1016/j.eneco.2022.105974",
+      "accessible_version": "https://arxiv.org/pdf/2104.14204v3",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        2,
+        13,
+        17
+      ],
+      "lesson_ids": [
+        "P09.C01.L04",
+        "P09.C03.L01",
+        "P09.C03.L02",
+        "P09.C03.L03",
+        "P09.C03.L04"
+      ],
+      "locators": [
+        "Author v3 §§2–3 product and bid design",
+        "Author v3 §6 simulated evaluation and §7 limitations"
+      ],
+      "limitations": "Historical German hourly day-ahead and quarter-hourly intraday opening auctions. The simulated re-clearing and costs do not establish fills or realized P&L, and do not describe post-2025 SDAC products.",
+      "licensing": "Author version readable at arXiv; journal and exchange-data reuse terms require separate checks",
+      "redistribution": "unknown",
+      "version_history": [
+        "arXiv 2104.14204v3, 2022-02-09, linked to journal record; journal text not independently inspected"
+      ]
+    },
+    {
+      "id": "SRC-0303",
+      "key": "seifert2025_coordinated_battery",
+      "type": "preprint",
+      "title": "Coordinated Trading Strategies for Battery Storage in Reserve and Spot Markets",
+      "authors": [
+        "Seifert, Paul E.",
+        "Kraft, Emil",
+        "Bakker, Steffen J.",
+        "Fleten, Stein-Erik"
+      ],
+      "year": 2025,
+      "venue": "arXiv, 2406.08390v4",
+      "doi": "10.48550/arXiv.2406.08390",
+      "url": "https://arxiv.org/abs/2406.08390v4",
+      "accessible_version": "https://arxiv.org/html/2406.08390v4",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "preprint",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        13,
+        14,
+        15,
+        17
+      ],
+      "lesson_ids": [
+        "P11.C03.L01",
+        "P11.C03.L03",
+        "P11.C03.L04",
+        "P11.C04.L03",
+        "P13.C03.L03"
+      ],
+      "locators": [
+        "v4 §3.4 model, constraints and assumptions",
+        "v4 §4 case setup",
+        "v4 §5.3 Table 3 and §6 limitations"
+      ],
+      "limitations": "German 2022 market inputs, four-hour model and a 10 MW/10 MWh simulated asset. Efficiency losses and activation-driven energy are omitted; impact of halving historical FCR inputs is a sensitivity, not a realized margin. Percentage and level differ if one divides by the standalone or coordinated revenue; avoid an unqualified percentage.",
+      "licensing": "ArXiv v4 is CC BY-NC-ND 4.0; do not assume public book reuse or data redistribution",
+      "redistribution": "restricted",
+      "version_history": [
+        "Original posting 2024-06-12; pinned v4 2025-02-20. No peer-reviewed counterpart verified in this pass."
+      ]
+    },
+    {
+      "id": "SRC-0304",
+      "key": "xu2018_cycle_aging",
+      "type": "peer_reviewed",
+      "title": "Factoring the Cycle Aging Cost of Batteries Participating in Electricity Markets",
+      "authors": [
+        "Xu, Bolun",
+        "Zhao, Jinye",
+        "Zheng, Tongxin",
+        "Litvinov, Eugene",
+        "Kirschen, Daniel S."
+      ],
+      "year": 2018,
+      "venue": "IEEE Transactions on Power Systems 33(2), 2248–2259",
+      "doi": "10.1109/tpwrs.2017.2733339",
+      "url": "https://doi.org/10.1109/TPWRS.2017.2733339",
+      "accessible_version": "https://arxiv.org/pdf/1707.04567v2",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        14,
+        15
+      ],
+      "lesson_ids": [
+        "P11.C01.L02",
+        "P11.C01.L03",
+        "P11.C02.L01",
+        "P11.C02.L02",
+        "P11.C04.L03"
+      ],
+      "locators": [
+        "Author v2 §III cycle aging model",
+        "Author v2 §IV, equations (7)–(16)",
+        "Author v2 §V-A–D and Table I"
+      ],
+      "limitations": "ISO New England simulation using 2015 price series and illustrative cell aging. A depth-dependent cycling penalty needs cell- and use-specific calibration. Market conventions and dispatch results are not directly transferable to DE-LU.",
+      "licensing": "Author version readable; separate permission for redistribution and input market data",
+      "redistribution": "unknown",
+      "version_history": [
+        "arXiv 1707.04567v2, 2017-07-26, linked to 2018 journal record; distinct from the 2018 conference DOI"
+      ]
+    },
+    {
+      "id": "SRC-0305",
+      "key": "summerbell2017_cement_dsm",
+      "type": "peer_reviewed",
+      "title": "Cost and carbon reductions from industrial demand-side management: Study of potential savings at a cement plant",
+      "authors": [
+        "Summerbell, Daniel L.",
+        "Khripko, Diana",
+        "Barlow, Claire",
+        "Hesselbach, Jens"
+      ],
+      "year": 2017,
+      "venue": "Applied Energy 197, 100–113",
+      "doi": "10.1016/j.apenergy.2017.03.083",
+      "url": "https://doi.org/10.1016/j.apenergy.2017.03.083",
+      "accessible_version": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/0ca8a8dd-ec64-4899-8c31-0817d722b4f4/content",
+      "access": "open_access",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        2,
+        14,
+        16
+      ],
+      "lesson_ids": [
+        "P12.C01.L01",
+        "P12.C01.L03",
+        "P12.C01.L04",
+        "P12.C02.L01",
+        "P12.C02.L02",
+        "P12.C03.L04",
+        "P12.C04.L04",
+        "P13.C03.L04"
+      ],
+      "locators": [
+        "§§2.2–2.3, method and inputs, Figs. 3–4",
+        "§3.1.1 and Fig. 5, p. 108",
+        "§4 conclusions, p. 111"
+      ],
+      "limitations": "One UK plant, retrospective scheduling exercise. The separately reported sterling extrapolations differ across sections; use only the consistent 4.2% modeled figure when appropriately scoped or resolve first. Plant trace rights and exact kiln operating hours are unresolved.",
+      "licensing": "Article CC BY 4.0, confirmed on p. 100. Separate permission needed before any reuse of upstream plant data or third-party material.",
+      "redistribution": "permitted",
+      "version_history": [
+        "University of Cambridge repository copy of version of record"
+      ]
+    },
+    {
+      "id": "SRC-0306",
+      "key": "viswanathan2022_storage_cost",
+      "type": "industry_report",
+      "title": "2022 Grid Energy Storage Technology Cost and Performance Assessment",
+      "authors": [
+        "Viswanathan, Vilayanur",
+        "Mongird, Kendall",
+        "Franks, Ryan",
+        "Li, Xiaolin",
+        "Sprenkle, Vincent",
+        "Baxter, Richard"
+      ],
+      "year": 2022,
+      "venue": "Pacific Northwest National Laboratory, PNNL-33283",
+      "doi": null,
+      "url": "https://www.energy.gov/cmei/2022-grid-energy-storage-technology-cost-and-performance-assessment",
+      "accessible_version": "https://www.energy.gov/sites/default/files/2022-09/2022%20Grid%20Energy%20Storage%20Technology%20Cost%20and%20Performance%20Assessment.pdf",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "not_applicable",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        1,
+        15
+      ],
+      "lesson_ids": [
+        "P11.C01.L01",
+        "P11.C01.L02",
+        "P11.C01.L03",
+        "P11.C01.L04"
+      ],
+      "locators": [
+        "Cover, preface pp. iii–iv",
+        "§1 pp. 1–2 and Figure 1.1 for scope and estimates"
+      ],
+      "limitations": "US-oriented benchmark, reporting 2021 estimates and 2030 projections, not audited project quotes or a contemporary German asset valuation.",
+      "licensing": "Public DOE-hosted report; publisher rights and third-party input data terms not assessed",
+      "redistribution": "unknown",
+      "version_history": [
+        "August 2022 PNNL report. The PNNL 2024 database is a distinct release with no matching report."
+      ]
+    },
+    {
+      "id": "SRC-0307",
+      "key": "esche2020_process_demand_response",
+      "type": "peer_reviewed",
+      "title": "Dynamic Process Operation Under Demand Response – A Review of Methods and Tools",
+      "authors": [
+        "Esche, Erik",
+        "Repke, Jens-Uwe"
+      ],
+      "year": 2020,
+      "venue": "Chemie Ingenieur Technik 92(12), 1898–1909",
+      "doi": "10.1002/cite.202000091",
+      "url": "https://doi.org/10.1002/cite.202000091",
+      "accessible_version": "https://d-nb.info/1228431906/34",
+      "access": "open_access",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        14,
+        16
+      ],
+      "lesson_ids": [
+        "P12.C01.L03",
+        "P12.C02.L02",
+        "P12.C02.L03",
+        "P12.C03.L02",
+        "P12.C04.L03"
+      ],
+      "locators": [
+        "§1.2 Consequences for Process Operation (p. 1899)",
+        "review sections on scheduling, operation and control"
+      ],
+      "limitations": "Review of process industries. Useful for selecting process constraints and primary leads, but does not independently establish a particular site's flexibility or net savings.",
+      "licensing": "Creative Commons Attribution License on the published PDF; this does not establish rights for cited third-party material or data.",
+      "redistribution": "permitted",
+      "version_history": [
+        "Version of record at Deutsche Nationalbibliothek"
+      ]
+    },
+    {
+      "id": "SRC-0308",
+      "key": "hadera2015_steel_scheduling",
+      "type": "peer_reviewed",
+      "title": "Optimization of steel production scheduling with complex time-sensitive electricity cost",
+      "authors": [
+        "Hadera, Hubert",
+        "Harjunkoski, Iiro",
+        "Sand, Guido",
+        "Grossmann, Ignacio E.",
+        "Engell, Sebastian"
+      ],
+      "year": 2015,
+      "venue": "Computers & Chemical Engineering 76, 117–136",
+      "doi": "10.1016/j.compchemeng.2015.02.004",
+      "url": "https://doi.org/10.1016/j.compchemeng.2015.02.004",
+      "accessible_version": "https://egon.cheme.cmu.edu/Papers/HaderaHarjunkoski_SteelProdElec.pdf",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        14,
+        16
+      ],
+      "lesson_ids": [
+        "P12.C01.L03",
+        "P12.C01.L04",
+        "P12.C02.L03",
+        "P12.C02.L04",
+        "P12.C04.L04"
+      ],
+      "locators": [
+        "Author version §§3–4 formulation and contracts",
+        "§§5–6.5 numerical scenarios, Table 19"
+      ],
+      "limitations": "Stainless steel melt-shop scenarios with price and contract parameters. Electricity-cost cases carry different production delay penalties, so an objective improvement does not imply lower electricity cost for each case or realized plant performance.",
+      "licensing": "Public author manuscript; publisher and data redistribution terms not established",
+      "redistribution": "unknown",
+      "version_history": [
+        "CMU author-hosted manuscript linked to journal record; cite manuscript section numbers for inspected content"
+      ]
+    },
+    {
+      "id": "SRC-0309",
+      "key": "sioshansi2009_storage_pjm",
+      "type": "peer_reviewed",
+      "title": "Estimating the value of electricity storage in PJM: Arbitrage and some welfare effects",
+      "authors": [
+        "Sioshansi, Ramteen",
+        "Denholm, Paul",
+        "Jenkin, Thomas",
+        "Weiss, Jurgen"
+      ],
+      "year": 2009,
+      "venue": "Energy Economics 31(2), 269–277",
+      "doi": "10.1016/j.eneco.2008.10.005",
+      "url": "https://doi.org/10.1016/j.eneco.2008.10.005",
+      "accessible_version": "https://www.cmu.edu/ceic/people/rsioshan/docs/pjm_arbitrage.pdf",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        2,
+        13,
+        15,
+        17
+      ],
+      "lesson_ids": [
+        "P02.C03.L04",
+        "P11.C02.L01",
+        "P11.C02.L03",
+        "P11.C04.L03",
+        "P13.C03.L03"
+      ],
+      "locators": [
+        "Author version §2 historical perfect-foresight optimization and §3 two-week backcast, Fig. 6"
+      ],
+      "limitations": "Generic storage price-taking comparison on US PJM hourly prices, 2002–2007. Historical model outcome is neither a contemporary BESS study under German rules nor observed asset revenue.",
+      "licensing": "Public author manuscript; check separate publication and market-data rights",
+      "redistribution": "unknown",
+      "version_history": [
+        "CMU author preprint dated 2008-08-28, linked to journal record"
+      ]
+    },
+    {
+      "id": "SRC-0310",
+      "key": "stede2020_industrial_aggregators",
+      "type": "peer_reviewed",
+      "title": "The role of aggregators in facilitating industrial demand response: Evidence from Germany",
+      "authors": [
+        "Stede, Jan",
+        "Arnold, Karin",
+        "Dufter, Christa",
+        "Holtz, Georg",
+        "von Roon, Serafin",
+        "Richstein, Jörn C."
+      ],
+      "year": 2020,
+      "venue": "Energy Policy 147, 111893",
+      "doi": "10.1016/j.enpol.2020.111893",
+      "url": "https://doi.org/10.1016/j.enpol.2020.111893",
+      "accessible_version": "https://www.diw.de/documents/publikationen/73/diw_01.c.702192.de/dp1840.pdf",
+      "access": "public_readable",
+      "metadata_status": "verified",
+      "content_status": "full_text",
+      "review_status": "pending",
+      "peer_review_status": "peer_reviewed",
+      "retrieved_on": "2026-12-01",
+      "verified_on": "2026-12-01",
+      "domains": [
+        3,
+        13,
+        16
+      ],
+      "lesson_ids": [
+        "P12.C03.L03",
+        "P12.C04.L03",
+        "P12.C04.L04",
+        "P13.C03.L04"
+      ],
+      "locators": [
+        "DIW working paper §3.1, PDF pp. 8–9, methods, and §3.3, PDF pp. 11–14, empirical findings",
+        "DIW institutional publication record for journal metadata"
+      ],
+      "limitations": "Interview/survey evidence on historical German aggregation, not metered process performance, a market rule or a quantified savings benchmark.",
+      "licensing": "Public DIW working paper; interview protocols and journal reuse terms separate",
+      "redistribution": "unknown",
+      "version_history": [
+        "DIW Discussion Paper 1840 (2020) linked to peer-reviewed record; publisher full text unavailable in this pass"
+      ]
+    }
+  ]
+}

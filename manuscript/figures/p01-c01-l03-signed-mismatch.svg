@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" role="img" aria-labelledby="title description">
+  <title id="title">Equal and opposite signed energy areas</title>
+  <desc id="description">The illustrative mismatch is plus 8 megawatts for 3 minutes, then minus 12 megawatts for 2 minutes. The signed areas are plus and minus 0.4 megawatt-hours.</desc>
+  <rect x="1" y="1" width="638" height="263" rx="8" fill="#fff" stroke="#d7dfe3"/>
+  <rect x="100" y="53" width="276" height="56" fill="#cfe8e3" stroke="#0e605e" stroke-width="2"/>
+  <rect x="376" y="109" width="184" height="84" fill="#e1e9f2" stroke="#193a5a" stroke-width="2"/>
+  <path d="M76 109 H590 M100 32 V203" stroke="#52616c" fill="none" stroke-width="1.5"/>
+  <path d="M376 193 V213 M560 193 V213 M100 203 V213" stroke="#52616c" fill="none" stroke-width="1.5"/>
+  <g fill="#202c33" font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+    <text x="169" y="27">Power mismatch (MW)</text>
+    <text x="65" y="59">+8</text>
+    <text x="68" y="115">0</text>
+    <text x="64" y="199">−12</text>
+    <text x="235" y="87">+0.40 MWh</text>
+    <text x="470" y="159">−0.40 MWh</text>
+    <text x="100" y="230">0</text>
+    <text x="376" y="230">3</text>
+    <text x="560" y="230">5</text>
+    <text x="329" y="251">Elapsed time (min)</text>
+  </g>
+</svg>

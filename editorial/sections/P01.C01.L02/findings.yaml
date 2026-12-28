@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "lesson_id": "P01.C01.L02",
+  "findings": [
+    {
+      "id": "L02-Q-01",
+      "role": "pedagogy_continuity",
+      "reviewer_id": "p09_quant",
+      "severity": "minor",
+      "location": "Exercise answers 2 and 3",
+      "description": "Residual conditions and extra meter input were implicit.",
+      "evidence": "review-quant.md",
+      "status": "resolved",
+      "correction": "State conditions and name the same-hour onsite flow.",
+      "rechecked_by": "p09_quant",
+      "recheck_evidence": "review-quant.md"
+    },
+    {
+      "id": "L02-Q-02",
+      "role": "domain",
+      "reviewer_id": "p09_quant",
+      "severity": "suggestion",
+      "location": "Branch diagram",
+      "description": "Dissipation could read as another electrical port.",
+      "evidence": "review-quant.md",
+      "status": "resolved",
+      "correction": "Place the arrow and label inside the branch.",
+      "rechecked_by": "p09_quant",
+      "recheck_evidence": "review-quant.md"
+    }
+  ]
+}

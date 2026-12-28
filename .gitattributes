@@ -1,0 +1,3 @@
+# These inputs are validated by their exact UTF-8 bytes.
+CASE_STUDY_CONFIG.yaml text eol=lf
+data/synthetic/* text eol=lf

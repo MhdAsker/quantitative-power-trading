@@ -1,0 +1,6 @@
+# Project front matter {.unnumbered}
+
+The **Phase 03 curriculum release candidate** is awaiting author approval.
+
+The repository records the lesson inventory, dependencies and editorial review process. Lessons enter the book after individual authorization, review, revision and approval.
+

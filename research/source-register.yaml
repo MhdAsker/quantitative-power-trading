@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "curriculum_version": "1.0.0-rc.1",
+  "mapping_status": "provisional",
+  "collections": [
+    "source-parts/official.yaml",
+    "source-parts/methods.yaml",
+    "source-parts/assets.yaml",
+    "source-parts/foundations.yaml"
+  ]
+}

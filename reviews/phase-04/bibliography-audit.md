@@ -1,0 +1,22 @@
+# Phase 04 bibliography audit
+
+Reviewer `p04_asset_audit` · 2026-12-02
+
+## Independent publication sample
+
+Matched source IDs to the central BibTeX entries, then compared title, author order, date and identifiers with the primary manifestations. The four records span four source shards. This is a sample of the library, with automated checks across the full collection.
+
+| Source and key | Independent check | Access and reuse boundary |
+| --- | --- | --- |
+| `SRC-0004` · `vaswani2017_attention` | NeurIPS proceedings identify the eight authors in registered order, the title and the 2017 proceedings volume. The paper opens and contains §3.2.1, equation (1). The record makes no DOI claim. [NeurIPS entry](https://papers.nips.cc/paper/7181-attention-is-all-you-need) · [Proceedings paper](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf) | Publicly readable. Keep figure and text reuse rights unresolved pending an explicit grant. |
+| `SRC-0103` · `sdac_15_minute_2025` | The one-page joint SDAC release hosted by EPEX SPOT shows the title and publication date 2025-10-01. The opening paragraph confirms the previous trading date and first delivery date. The corporate author identifies the issuing coupling project. [Joint release](https://www.epexspot.com/sites/default/files/download_center_files/SDAC%20PR%20-%2015-Minute%20MTU%20in%20SDAC%20-%20implemented.pdf) | Publicly readable. No separate reuse grant was confirmed. |
+| `SRC-0201` · `lago2021_epf` | The TU Delft repository labels its copy the final published version, and the article shows the four authors in registered order, *Applied Energy* 293, article 116983, 2021 and DOI `10.1016/j.apenergy.2021.116983`. The registered key points to the version of record. [TU Delft version of record](https://repository.tudelft.nl/file/File_c22296e2-2016-441e-b28c-66ff6afba4de) | The article states CC BY 4.0. Check the original market series' rights separately before redistribution. |
+| `SRC-0303` · `seifert2025_coordinated_battery` | The arXiv history distinguishes first posting in 2024 from the pinned 2025-02-20 revision v4. The v4 title page matches the four authors, including Steffen J. Bakker. The DataCite DOI identifies the arXiv record, and the version-specific URL pins inspected content. No journal version of record was established by this check. [arXiv v4 metadata](https://arxiv.org/abs/2406.08390v4) · [arXiv v4 text](https://arxiv.org/html/2406.08390v4) | The version is publicly readable with CC BY-NC-ND 4.0. Keep redistribution and adaptation restrictions, and track source data rights separately. [License deed](https://creativecommons.org/licenses/by-nc-nd/4.0/) |
+
+## Collection checks
+
+The bibliography validator parses the central file and checks case-insensitive citation keys, normalized DOI duplicates and normalized title/year duplicates. It compares title, year and DOI as applicable across the verified source register and bibliography. Author order, exact manifestation and availability were reviewed manually for the sample. Current claims use full-text records. Abstract-only or metadata-only records may remain in the bibliography once identity is verified, subject to their access limits. A book-level reuse decision requires the relevant publication, dataset or figure license.
+
+An initial run identified eight missing verified entries during the source merge. Those were `bnetza_bkartamt_monitoring2019`, `ke2017_lightgbm`, `prokhorenkova2018_catboost`, `lundberg_lee2017_shap`, `hochreiter_schmidhuber1997_lstm`, `diebold_mariano1995_accuracy`, `birge_louveaux2011_stochastic` and `ben_tal2009_robust`. After synchronization, `python scripts/validate_bibliography.py` passed with zero warnings. All 63 metadata-verified research records appear among 68 BibTeX entries. The five additional entries predate this research register and cover infrastructure or earlier market documentation. Independent in-memory probes confirmed that the validator rejects duplicate keys differing only in case, duplicate DOIs with a resolver prefix and different case, duplicate title/year pairs with changed punctuation, and malformed fields. The probes left the central file intact.
+
+**Disposition** Pass for synchronized metadata coverage, BibTeX integrity and the sampled publication identities. The content-access inventory contains 54 full-text, four abstract-only and five metadata-only records at audit time. The bibliography is ready for evidence discovery within those access limits.

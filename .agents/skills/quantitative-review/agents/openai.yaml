@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quantitative Review"
+  short_description: "Audit mathematics, code, and models"
+  default_prompt: "Use $quantitative-review to review the authorized section quantitatively."

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "version": "0.2.0",
+  "status": "provisional_calibration",
+  "curriculum_version": "1.0.0-rc.1",
+  "data_basis": "illustrative",
+  "market_scope": "Synthetic grid-side and site-side quantities. No venue, product entitlement, tariff, asset or plant data.",
+  "economics": {
+    "fuel_price_eur_per_mwh_thermal": 36,
+    "efficiency_fraction": 0.6,
+    "emissions_tonnes_per_mwh_thermal": 0.2,
+    "carbon_price_eur_per_tonne": 75,
+    "variable_om_eur_per_mwh": 4
+  },
+  "price_forecasting": {
+    "track": "A",
+    "bidding_zone": "DE-LU",
+    "market": "synthetic-day-ahead",
+    "product": "synthetic-hourly",
+    "market_rule_version": "synthetic-no-operative-rules",
+    "forecast_origin_utc": "2026-01-11T12:00:00+00:00",
+    "decision_deadline_utc": "2026-01-11T12:30:00+00:00",
+    "target_start_utc": "2026-01-12T00:00:00+00:00",
+    "lag_hours": 168,
+    "prior_price_eur_per_mwh": [54, 55, 59],
+    "observed_price_eur_per_mwh": [62, 48, 59],
+    "late_revision_price_eur_per_mwh": 500
+  },
+  "interconnected_markets": {
+    "track": "B",
+    "bidding_zones": ["DE-LU", "FR"],
+    "canonical_clock": "UTC",
+    "compare_only_matched_native_delivery_intervals": true,
+    "border_flow_convention": "Positive from named origin toward named destination",
+    "status": "contract_only",
+    "implementation_boundary": "No pooled model, transfer study or border replay is calibrated in Phase 06."
+  },
+  "battery": {
+    "track": "C",
+    "interval_duration_hours": 1,
+    "intervals": [0, 1],
+    "rated_power_mw": 1,
+    "energy_capacity_mwh": 2,
+    "minimum_energy_mwh": 0,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "initial_energy_mwh": 0.5,
+    "terminal_energy_mwh": 0.5,
+    "available_power_fraction": [1.0, 1.0],
+    "shared_inverter_limit_mw": 1,
+    "degradation_assumptions": "excluded",
+    "market_commitments": [],
+    "price_eur_per_mwh": [40, 80],
+    "assumptions": [
+      "Grid-side nonnegative charge and discharge power. No simultaneous operation.",
+      "Availability fixed. Auxiliary loads, degradation, fees and reserve commitments excluded.",
+      "Illustrative price vector specified at decision time."
+    ]
+  },
+  "industrial": {
+    "track": "D",
+    "interval_duration_hours": 1,
+    "intervals": [0, 1],
+    "eligible_process_intervals": [0, 1],
+    "deadline_after_interval": 1,
+    "process_energy_requirement_mwh": 1,
+    "process_power_cap_mw": 1,
+    "site_import_cap_mw": 1.3,
+    "nonshiftable_power_mw": [0.3, 0.3],
+    "baseline_process_power_mw": [0.5, 0.5],
+    "production_service": "one unchanged divisible job",
+    "procurement_basis": "energy_only",
+    "curtailable_consumption": false,
+    "minimum_run_hours": null,
+    "behind_the_meter_generation": false,
+    "storage_asset": false,
+    "price_eur_per_mwh": [40, 100],
+    "assumptions": [
+      "The divisible process completes one unchanged service by the deadline if it receives 1 MWh in eligible intervals.",
+      "0.3 MW of other load cannot shift. Require nonnegative process power and no export.",
+      "Illustrative energy-only procurement at decision-time prices. Tariff, contract, throughput changes and rebound excluded."
+    ]
+  }
+}

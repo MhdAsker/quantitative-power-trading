@@ -1,0 +1,64 @@
+project:
+  type: book
+  output-dir: _calibration
+  render:
+    - index.qmd
+    - sample-market-economics.qmd
+    - sample-statistical-forecasting.qmd
+    - sample-bess.qmd
+    - sample-industrial-flexibility.qmd
+    - references.qmd
+
+book:
+  title: "Quantitative Power Trading"
+  subtitle: "Phase 05 editorial calibration"
+  description: "Provisional samples for evaluating textbook style and publication layouts."
+  output-file: "qpt-editorial-calibration"
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - sample-market-economics.qmd
+    - sample-statistical-forecasting.qmd
+    - sample-bess.qmd
+    - sample-industrial-flexibility.qmd
+    - references.qmd
+
+bibliography: ../../references/references.bib
+link-citations: true
+cite-method: citeproc
+
+execute:
+  freeze: false
+  cache: false
+  error: false
+  warning: true
+
+crossref:
+  chapters: true
+  fig-title: Figure
+  tbl-title: Table
+  eq-prefix: Equation
+  lst-title: Listing
+
+format:
+  html:
+    theme: [default, ../../styles/textbook.scss]
+    html-math-method: mathjax
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: false
+    code-overflow: wrap
+  pdf:
+    documentclass: scrreprt
+    pdf-engine: lualatex
+    papersize: a4
+    fontsize: 11pt
+    geometry: [left=25mm, right=25mm, top=20mm, bottom=22mm]
+    linestretch: 1.07
+    include-in-header: ../../styles/textbook.tex
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    keep-tex: false

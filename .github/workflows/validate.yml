@@ -1,0 +1,44 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Install the locked laboratory
+        run: |
+          python -m pip install uv==0.10.11
+          uv sync --locked --all-groups --python 3.12
+      - name: Validate governance, manuscript, publication sources, and research
+        env:
+          BOOK_APPROVAL_BASE: ${{ github.event.pull_request.base.sha }}
+        run: uv run --locked --all-groups python scripts/validate_all.py
+      - name: Run scientific and editorial tests
+        run: uv run --locked --all-groups python -m pytest -q
+      - name: Reproduce fixtures, registered examples and clean notebook
+        run: |
+          uv run --locked --all-groups python scripts/generate_lab_fixtures.py
+          uv run --locked --all-groups python scripts/validate_lab.py --execute
+          uv run --locked --all-groups python -m qpt_lab.calibrations --run-id ci --figures
+      - name: Render HTML book
+        run: quarto render --to html
+      - name: Execute and render isolated calibration HTML
+        env:
+          QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python
+        run: quarto render editorial/calibration-samples --to html
+        timeout-minutes: 10
+

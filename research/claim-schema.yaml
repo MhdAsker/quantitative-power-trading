@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "required": [
+    "id", "lesson_id", "type", "statement", "evidence", "market", "period",
+    "assumptions", "limitations", "verification_status", "independent_review_status",
+    "researcher", "reviewer", "verified_on"
+  ],
+  "types": [
+    "foundational_definition", "mathematical_result", "physical_relationship",
+    "market_rule", "regulatory_requirement", "empirical_research_finding",
+    "historical_market_observation", "dataset_property", "software_behavior",
+    "independent_experimental_result", "illustrative_assumption", "author_interpretation"
+  ],
+  "verification_statuses": ["pending", "verified", "approved", "rejected"],
+  "independent_review_statuses": ["pending", "confirmed", "rejected"],
+  "support": ["direct", "indirect"]
+}

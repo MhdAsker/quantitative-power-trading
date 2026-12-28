@@ -1,0 +1,63 @@
+---
+title: "A price forecast from the same hour last week"
+calibration-id: cal-forecast
+data-basis: illustrative
+jupyter: python3
+---
+
+*Provisional editorial calibration sample.*
+
+A price forecast for an hourly delivery product needs a comparator that a trader could have computed at the same decision time. If demand and operating patterns recur within a week, last week's price for the corresponding hour is a natural starting point. The comparison asks how much a model gains beyond that simple reuse of price history.
+
+## Form the forecast at the issue time {#sec-cal-forecast-origin}
+
+Let $t$ be the target's hourly delivery index on a complete UTC grid. Measure the forecast issue time $\tau$ in elapsed hours from the start of that grid. The observed target $y_t$ is a price in EUR/MWh. The weekly lag $k_{\mathrm{week}}$ is 168 hourly slots. If $y_{t-k_{\mathrm{week}}}$ is available in the operational information set $\mathcal{I}_\tau$ at issuance, the one-week seasonal persistence forecast is
+
+$$
+\hat y_{t\mid\tau}=y_{t-k_{\mathrm{week}}}.
+$$ {#eq-cal-forecast-seasonal}
+
+The example restricts targets to leads short enough for the preceding weekly observation to be a candidate. The receipt condition for @eq-cal-forecast-seasonal still matters because delivery timestamps do not prove receipt. If the record failed to arrive by $\tau$, the baseline cannot forecast that slot. Any scoring comparison then needs a common missing-data rule for all comparators. @hyndman_athanasopoulos2021_fpp3 [§5.2] give the general seasonal naïve rule. A fixed UTC lag also has a specific meaning here. To compare recurring local market-clock hours across a daylight-saving transition, choose and document a delivery-slot mapping for that clock.
+
+## Compute and score the baseline
+
+::: {.callout-note title="Worked example · Illustrative hourly grid"}
+Issue three forecasts at elapsed hour $\tau=156$. The historical prices for slots 0, 1 and 2 are 54, 55 and 59 EUR/MWh. Their qualifying receipt times are hours 1, 2 and 3. The forecasts for target slots 168, 169 and 170 are therefore 54, 55 and 59 EUR/MWh. The target realizations, 62, 48 and 59 EUR/MWh, become available only afterward.
+
+With forecast error defined as observed minus forecast, the three errors are 8, $-7$ and 0 EUR/MWh. The mean absolute error is $(8+7+0)/3=5$ EUR/MWh.
+:::
+
+@lst-cal-forecast-seasonal checks receipt before scoring against the later observations. Each historical entry holds a receipt hour and a price. The example stops when a lagged input is missing or late. A multi-origin evaluation would record unavailable targets, report coverage and apply its common scoring rule.
+
+```{python}
+#| label: lst-cal-forecast-seasonal
+#| lst-cap: "Compute and score a one-week seasonal persistence forecast."
+from statistics import mean
+
+forecast_origin_hour = 156
+seasonal_lag_hours = 168
+target_delivery_hours = [168, 169, 170]
+received_price_by_delivery_hour = {0: (1, 54), 1: (2, 55), 2: (3, 59)}
+forecast_price_eur_per_mwh = []
+for delivery_hour in target_delivery_hours:
+    history = received_price_by_delivery_hour.get(delivery_hour - seasonal_lag_hours)
+    if history is None or history[0] > forecast_origin_hour:
+        raise ValueError(f"No eligible seasonal price for slot {delivery_hour}.")
+    forecast_price_eur_per_mwh.append(history[1])
+
+observed_price_eur_per_mwh = [62, 48, 59]
+forecast_error_eur_per_mwh = [
+    observed - forecast
+    for observed, forecast in zip(observed_price_eur_per_mwh, forecast_price_eur_per_mwh, strict=True)
+]
+mae_eur_per_mwh = mean(abs(error) for error in forecast_error_eur_per_mwh)
+print(f"Forecasts (EUR/MWh): {forecast_price_eur_per_mwh}")
+print(f"Errors (EUR/MWh): {forecast_error_eur_per_mwh}")
+print(f"MAE: {mae_eur_per_mwh:.1f} EUR/MWh")
+```
+
+The forecast understates the first target and overstates the second. Averaging the signed errors would largely cancel them, so the absolute errors provide a more direct account of typical miss size across these three slots. A comparison with a competing forecast should use identical targets and issuance conditions. @lago2021_epf [§5.4.2, Eq. (10) and accompanying text] use the price for the same hour seven days earlier as their historical day-ahead comparator. Our example applies that seasonal pattern on a fixed UTC grid and checks which input had arrived by issue time.
+
+A trader who needs a fixed volume for slot 168 could compare an executable purchase now with the uncertain cost of buying the same volume for that delivery later. The forecast is one input to that comparison. Assessing the decision also requires attainable prices, execution opportunities and costs for both choices.
+
+**Exercise.** Change the receipt hour of slot 1 to 157. Which forecast loses its input at issue time? Explain why dropping that delivery only from the baseline's score would invalidate a matched comparison.

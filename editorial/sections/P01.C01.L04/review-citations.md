@@ -1,0 +1,15 @@
+# Independent citation review · P01.C01.L04
+
+Reviewer `p09_final_render` · writer `codex-editor` · 2026-12-20 · scope `citation_evidence`.
+
+**Verdict: pass** for the independently inspected manuscript, normalized SHA-256 `65aa51953c9d12fbd3d1890431f768174a18215fa4e83c3f8dadf97bc3575dd8`. I checked the cited passages directly, compared the claims with the evidence packet, and ran `scripts/validate_citations.py`, `scripts/validate_bibliography.py` and `scripts/validate_claim_evidence.py`. All three passed. The citation validator reported 67 bibliography entries outside the current manuscript.
+
+- SMARD describes German generation and consumption plots in MWh over fifteen-minute intervals. The draft identifies the plots and gives the interval-mean conversion separately. The source supports the input units without making a claim about auction periods or within-interval maxima. [SMARD, Energy and power](https://www.smard.de/page/en/wiki-article/6080/203918/energy-and-power)
+- National Grid Electricity Distribution's May 2026 methodology uses customer-behavior assumptions for demand and generation profiles, representative demand and generation days and seasonal comparisons of expected peak loading with ratings. The draft gives the operator's use as a distribution-level example. [Network Development Plan, pp. 16–17](https://dso.nationalgrid.co.uk/downloads/15146/ndp-2026-introduction-methodology.pdf#page=17)
+- EEX's “Base load” glossary entry supports the flat power-delivery shape. The manuscript compares that shape with the artificial one-hour profile without assigning the profile to a specific listed contract. [EEX Glossary](https://www.eex.com/en/glossary)
+- Bundesnetzagentur's definition lists a change in injection or withdrawal and identifies its magnitude, duration, rate of change, response time and place. The manuscript uses these characteristics with the separate hypothetical process. The bibliographic date matches the 5 October 2026 page status. [Bundesnetzagentur, Begriffsdefinition](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/VerteilerNetz/Flexibilitaet/start.html)
+- The 1 MW reference battery claim matches the grid-side power basis of the case parameters and the shared inverter limit. The lesson's quarter-hour amount is a conditional power-times-duration bound. The industrial example supplies its own process assumptions. [Case parameters](../../../CASE_STUDY_CONFIG.yaml) · [Research packet](research-packet.md)
+
+No material citation findings. The fictional schedules, calculation and graph remain identified as illustrative.
+
+**Final citation evidence pass.** I verified normalized manuscript SHA-256 `787afb07c47933c0eee7e098ecba7dea9667596d1f58bfb4f5061d4035c307ea` and compared it with the initial preview source. The draft now invokes the boundary convention from L02 without identifying its illustrative sites as the same site, and makes the eligible process power a stated illustrative range of 0–4 MW. The draft retains the verified claims, four external citations and their locators. Signed `p09_final_render` · 2026-12-20.

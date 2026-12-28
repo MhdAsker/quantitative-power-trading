@@ -1,0 +1,27 @@
+[project]
+name = "quantitative-power-trading-book"
+version = "0.1.0"
+description = "Reproducible computational laboratory for Quantitative Power Trading"
+requires-python = ">=3.11,<3.14"
+dependencies = ["tzdata>=2025.2"]
+
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["companion/src"]
+
+[dependency-groups]
+data = ["pyarrow>=20,<26"]
+optimization = ["scipy>=1.15,<2"]
+dev = ["pytest>=8.3,<10"]
+publication = ["matplotlib>=3.9,<4", "jupyter>=1.1,<2"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
