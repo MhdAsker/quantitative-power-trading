@@ -12,6 +12,30 @@ The [Phase 07 readiness report](reviews/phase-07/final-manuscript-readiness-repo
 
 The [contributor workflow](CONTRIBUTING.md) and [validation contract](VALIDATION.md) govern local changes.
 
+## Results and agent handoff
+
+This snapshot reflects the December 28, 2026 closeout. Before starting work, read the [repository instructions](AGENTS.md), then check [PROGRESS.yaml](PROGRESS.yaml) for current authorization and [CONTINUITY.md](CONTINUITY.md) for prior decisions.
+
+| Area | Verified result |
+|---|---|
+| Curriculum and manuscript | Curriculum `1.0.0-rc.1` is author-approved. It contains 13 parts, 50 chapters and 201 lessons. The author approved the first four lessons, `P01.C01.L01` through `P01.C01.L04`, covering power and energy, metering boundaries, instantaneous balancing, and delivery profiles and flexibility. [Curriculum](CURRICULUM.md) · [Approved manuscript sources](manuscript/chapters/) |
+| Editorial and publication | Independent reviews found no blocker for provisional author review of the Phase 05 standards. Quarto produced six calibration HTML pages and a searchable 14-page PDF. The PDF is untagged, and the industrial constraint equation uses horizontal scrolling on narrow screens. [Phase 05 closeout](reviews/phase-05/final-editorial-readiness-report.md#december-closeout) |
+| Validation and reproduction | The recheck recorded 101 passing tests and 24 passing subtests. Three registered snippets produced the expected outputs, and one companion notebook ran in a fresh kernel. Repository validation passed with warnings covering 67 uncited bibliography entries and nine undated living sources. [Validation record](reviews/phase-05/final-editorial-readiness-report.md#december-closeout) |
+| Research and data | The research library and five synthetic laboratory calibrations are in place. Venue rule verification, data permissions, a contemporary German–Luxembourg forecasting benchmark, and matched storage and industrial observations remain open for the relevant lessons. [Research queue](research/research-queue.yaml) · [Laboratory results](reviews/phase-06/final-computational-readiness-report.md) |
+
+The four Phase 05 **illustrative** examples produced the following results. Their inputs and reproduction instructions are in the [calibration index](editorial/calibration-samples/calibration-review.md).
+
+| Example | Verified result |
+|---|---|
+| Marginal generation cost | EUR 89 per MWh of electrical output |
+| Seasonal persistence | Mean absolute error of EUR 5/MWh across three synthetic targets |
+| Battery energy balance | Stored energy returned from 1.45 MWh to its initial 0.50 MWh, with EUR 32.20 in gross energy cash flow |
+| Industrial load shifting | Modeled energy charges fell from EUR 112 to EUR 82, while peak import rose from 0.80 MW to 1.30 MW |
+
+**Next manuscript decision.** No lesson is active. The next eligible lesson is `P01.C02.L01` **Thermal conversion and technology**. Its prerequisite, `P01.C01.L04`, is approved. Wait for explicit author authorization before opening the lesson, then use the [lesson-production skill](.agents/skills/lesson-production/SKILL.md) and stop for individual author approval.
+
+**Open editorial decisions.** Formal acceptance of the Phase 05 standards remains pending, alongside the manuscript budget, release metadata, exercise-solution publication policy, and PDF accessibility target. [Author review details](reviews/phase-05/final-editorial-readiness-report.md#december-closeout)
+
 ## Local checks
 
 ```powershell
